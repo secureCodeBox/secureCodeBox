@@ -3,7 +3,7 @@ title: "ZAP Automation Framework"
 category: "scanner"
 type: "WebApplication"
 state: "released"
-appVersion: "2.17.0"
+appVersion: "2.17.1"
 usecase: "WebApp & OpenAPI Vulnerability Scanner"
 ---
 
