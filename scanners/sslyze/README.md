@@ -3,7 +3,7 @@ title: "SSLyze"
 category: "scanner"
 type: "SSL"
 state: "released"
-appVersion: "6.3.1"
+appVersion: "7.0.0"
 usecase: "SSL/TLS Configuration Scanner"
 ---
 
