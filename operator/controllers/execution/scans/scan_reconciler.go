@@ -110,12 +110,15 @@ func (r *ScanReconciler) startScan(scan *executionv1.Scan) error {
 			Verbs:     []string{"get"},
 		},
 	}
-	r.ensureServiceAccountExists(
+	err = r.ensureServiceAccountExists(
 		scan.Namespace,
 		"lurker",
 		"Lurker is used to extract results from secureCodeBox Scans. It needs rights to get and watch the status of pods to see when the scans have finished.",
 		rules,
 	)
+	if err != nil {
+		return err
+	}
 
 	job, err := r.constructJobForScan(scan, &scanTypeSpec)
 	if err != nil {

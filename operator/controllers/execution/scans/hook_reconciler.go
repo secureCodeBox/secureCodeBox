@@ -453,12 +453,15 @@ func (r *ScanReconciler) createJobForHook(hookName string, hookSpec *executionv1
 			},
 		}
 
-		r.ensureServiceAccountExists(
+		err := r.ensureServiceAccountExists(
 			scan.Namespace,
 			serviceAccountName,
 			"ScanCompletionHooks need to access the current scan to view where its results are stored",
 			rules,
 		)
+		if err != nil {
+			return "", err
+		}
 	}
 
 	job := generateJobForHook(hookName, hookSpec, scan, cliArgs, serviceAccountName)

@@ -61,6 +61,9 @@ func (r *ScanReconciler) ensureServiceAccountExists(namespace, serviceAccountNam
 			r.Log.Error(err, "Failed to create Role", "roleName", serviceAccountName, "namespace", namespace)
 			return err
 		}
+	} else if err != nil {
+		r.Log.Error(err, "Unexpected error while checking if a Role exists", "roleName", serviceAccountName, "namespace", namespace)
+		return err
 	} else if !reflect.DeepEqual(role.Rules, policyRules) {
 		r.Log.Info("Role already exists but not in the correct state")
 		role.Rules = policyRules
@@ -69,9 +72,6 @@ func (r *ScanReconciler) ensureServiceAccountExists(namespace, serviceAccountNam
 			r.Log.Error(err, "Failed to update Role", "roleName", serviceAccountName, "namespace", namespace)
 			return err
 		}
-	} else if err != nil {
-		r.Log.Error(err, "Unexpected error while checking if a Role exists", "roleName", serviceAccountName, "namespace", namespace)
-		return err
 	}
 
 	var roleBinding rbacv1.RoleBinding
