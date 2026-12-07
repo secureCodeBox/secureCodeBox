@@ -144,6 +144,7 @@ func (r *ScanReconciler) startParser(scan *executionv1.Scan) error {
 			Labels:       labels,
 		},
 		Spec: batch.JobSpec{
+			ActiveDeadlineSeconds:   parseDefinitionSpec.ActiveDeadlineSeconds,
 			TTLSecondsAfterFinished: parseDefinitionSpec.TTLSecondsAfterFinished,
 			BackoffLimit:            &backOffLimit,
 			Template: corev1.PodTemplateSpec{
@@ -185,6 +186,8 @@ func (r *ScanReconciler) startParser(scan *executionv1.Scan) error {
 							ImagePullPolicy: parseDefinitionSpec.ImagePullPolicy,
 							Resources:       resources,
 							SecurityContext: &corev1.SecurityContext{
+								RunAsUser:                parseDefinitionSpec.RunAsUser,
+								RunAsGroup:               parseDefinitionSpec.RunAsGroup,
 								RunAsNonRoot:             &truePointer,
 								AllowPrivilegeEscalation: &falsePointer,
 								ReadOnlyRootFilesystem:   &truePointer,
