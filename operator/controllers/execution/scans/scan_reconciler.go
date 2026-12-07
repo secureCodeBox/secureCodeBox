@@ -255,16 +255,26 @@ func (r *ScanReconciler) constructJobForScan(scan *executionv1.Scan, scanTypeSpe
 		job.Spec.Template.Spec.ServiceAccountName = "lurker"
 	}
 
-	// merging volume definition from ScanType (if existing) with standard results volume
-	if len(job.Spec.Template.Spec.Containers[0].VolumeMounts) == 0 {
-		job.Spec.Template.Spec.Volumes = []corev1.Volume{}
+	hasResultsVolume := false
+	for _, volume := range job.Spec.Template.Spec.Volumes {
+		if volume.Name != "scan-results" {
+			continue
+		}
+		if volume.EmptyDir == nil {
+			err = errors.New("scan-results volume must use an emptyDir source")
+			return nil, err
+		}
+		hasResultsVolume = true
+		break
 	}
-	job.Spec.Template.Spec.Volumes = append(job.Spec.Template.Spec.Volumes, corev1.Volume{
-		Name: "scan-results",
-		VolumeSource: corev1.VolumeSource{
-			EmptyDir: &corev1.EmptyDirVolumeSource{},
-		},
-	})
+	if !hasResultsVolume {
+		job.Spec.Template.Spec.Volumes = append(job.Spec.Template.Spec.Volumes, corev1.Volume{
+			Name: "scan-results",
+			VolumeSource: corev1.VolumeSource{
+				EmptyDir: &corev1.EmptyDirVolumeSource{},
+			},
+		})
+	}
 
 	// merging volume mounts (for the primary scanner container) from ScanType (if existing) with standard results volume mount
 	if len(job.Spec.Template.Spec.Containers[0].VolumeMounts) == 0 {

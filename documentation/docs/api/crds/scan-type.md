@@ -37,6 +37,30 @@ Template for the Kubernetes Job to create when running the scan.
 For information about JobTemplate parameters, see the [Kubernetes API Reference](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/job-v1/#JobSpec).
 When parameters like `ttlSecondsAfterFinished` are specified, values from `values.yaml` will be used in the JobTemplate.
 
+The operator mounts a shared `emptyDir` named `scan-results` at
+`/home/securecodebox/` in the scanner and read-only in the Lurker sidecar.
+To configure this volume, declare it in `jobTemplate.spec.template.spec.volumes`:
+
+```yaml
+jobTemplate:
+  spec:
+    template:
+      spec:
+        volumes:
+          - name: scan-results
+            emptyDir:
+              sizeLimit: 128Mi
+```
+
+The same configuration can be passed through a scanner chart's
+`scanner.extraVolumes` value. The operator supplies the volume mounts, so no
+corresponding `scanner.extraVolumeMounts` entry is needed. Only an `emptyDir`
+source is supported for `scan-results`; other volumes keep their configured
+sources. Without a declaration, the operator creates an `emptyDir` with no size
+limit. Set `medium: Memory` to use tmpfs and account for that storage in the
+Pod's memory budget. A disk-backed `sizeLimit` is enforced through kubelet
+eviction, so choose a bound that accommodates the scanner's largest report.
+
 ## Status
 
 The ScanType status is currently empty and managed entirely by Kubernetes. Future versions may include additional status information.
