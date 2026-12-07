@@ -22,6 +22,7 @@ Committing with `git commit -s` will add the sign-off at the end of the commit m
 
 ## List of Contributors
 
+- Ashton Kinslow <github@ashtonkinslow.com>
 - Robert Seedorff <robert.seedorff@iteratec.com>
 - Sven Strittmatter <sven.strittmatter@iteratec.com>
 - Tim Walter <tim.walter@iteratec.com>
