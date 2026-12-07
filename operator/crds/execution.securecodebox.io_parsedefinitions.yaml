@@ -47,6 +47,12 @@ spec:
           spec:
             description: ParseDefinitionSpec defines the desired state of ParseDefinition
             properties:
+              activeDeadlineSeconds:
+                description: ActiveDeadlineSeconds limits the execution time of the
+                  parser Job, including retries.
+                format: int64
+                minimum: 1
+                type: integer
               affinity:
                 description: 'Affinity allows to specify a node affinity, to control
                   on which nodes you want a parser to run. See: https://kubernetes.io/docs/tasks/configure-pod-container/assign-pods-nodes-using-node-affinity/'
@@ -1119,6 +1125,17 @@ spec:
                       otherwise to an implementation-defined value. Requests cannot exceed Limits.
                     type: object
                 type: object
+              runAsGroup:
+                description: RunAsGroup sets the numeric primary GID of the parser
+                  container.
+                format: int64
+                minimum: 0
+                type: integer
+              runAsUser:
+                description: RunAsUser sets the numeric UID of the parser container.
+                format: int64
+                minimum: 1
+                type: integer
               scopeLimiterAliases:
                 additionalProperties:
                   type: string
