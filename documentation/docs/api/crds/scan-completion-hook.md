@@ -134,6 +134,20 @@ resources:
   limits: null
 ```
 
+### PodSecurityContext and SecurityContext (Optional)
+
+`podSecurityContext` sets the security context of the hook Pod, for example its `fsGroup` or seccomp profile.
+
+`securityContext` is merged over the hook container's default security context, which runs as a non-root user with a read-only root filesystem, no privilege escalation and all capabilities dropped.
+Fields set in `securityContext` replace the defaults and the others keep them, so setting only `runAsUser` keeps the rest of the defaults.
+Nested objects merge field by field: adding `capabilities.add` keeps `capabilities.drop: ["ALL"]`, while a list you set, such as `capabilities.drop`, replaces the default list.
+
+```yaml
+securityContext:
+  runAsUser: 1001
+  runAsGroup: 1001
+```
+
 ## Status
 
 The ScanCompletionHook status is currently empty and managed entirely by Kubernetes. Future versions may include additional status information.

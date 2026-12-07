@@ -51,24 +51,24 @@ This sets the `ttlSecondsAfterFinished` field on the created Job. This requires 
 
 ### ActiveDeadlineSeconds (Optional)
 
-`activeDeadlineSeconds` limits the total execution time of the parser Job,
-including retries. The value must be a positive integer in seconds. When it is
-omitted, the operator sets no execution deadline. This is independent of
-`ttlSecondsAfterFinished`, which controls retention after the Job finishes.
+`activeDeadlineSeconds` limits the total execution time of the parser Job, including retries.
+The value must be a positive integer in seconds. When it is omitted, the operator sets no execution deadline.
+This is independent of `ttlSecondsAfterFinished`, which controls retention after the Job finishes.
 
-### RunAsUser and RunAsGroup (Optional)
+### PodSecurityContext and SecurityContext (Optional)
 
-`runAsUser` and `runAsGroup` set the numeric UID and GID in the parser container's
-security context. Use values supported by the parser image and its mounted
-volumes. The UID must be positive; the GID must be nonnegative. When omitted,
-each field remains unset and Kubernetes uses the Pod or image identity.
+`podSecurityContext` sets the security context of the parser Pod, for example its `fsGroup` or seccomp profile.
 
-These fields preserve the parser's non-root, read-only filesystem, disabled
-privilege escalation, and dropped-capabilities settings.
+`securityContext` is merged over the parser container's default security context, which runs as a non-root user with a read-only root filesystem, no privilege escalation and all capabilities dropped.
+Fields set in `securityContext` replace the defaults and the others keep them, so setting only `runAsUser` keeps the rest of the defaults.
+Nested objects merge field by field: adding `capabilities.add` keeps `capabilities.drop: ["ALL"]`, while a list you set, such as `capabilities.drop`, replaces the default list.
 
 ```yaml
-runAsUser: 1001
-runAsGroup: 1001
+podSecurityContext:
+  fsGroup: 1001
+securityContext:
+  runAsUser: 1001
+  runAsGroup: 1001
 activeDeadlineSeconds: 600
 ```
 

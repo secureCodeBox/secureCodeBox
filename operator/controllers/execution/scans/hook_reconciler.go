@@ -305,7 +305,7 @@ func (r *ScanReconciler) processInProgressHook(scan *executionv1.Scan, status *e
 	return nil
 }
 
-func generateJobForHook(hookName string, hookSpec *executionv1.ScanCompletionHookSpec, scan *executionv1.Scan, cliArgs []string, serviceAccountName string) *batch.Job {
+func generateJobForHook(hookName string, hookSpec *executionv1.ScanCompletionHookSpec, scan *executionv1.Scan, cliArgs []string, serviceAccountName string) (*batch.Job, error) {
 	standardEnvVars := []corev1.EnvVar{
 		{
 			Name: "NAMESPACE",
@@ -334,8 +334,10 @@ func generateJobForHook(hookName string, hookSpec *executionv1.ScanCompletionHoo
 	labels["securecodebox.io/hook-name"] = hookName
 
 	var backOffLimit int32 = 3
-	truePointer := true
-	falsePointer := false
+	securityContext, err := containerSecurityContext(hookSpec.SecurityContext)
+	if err != nil {
+		return nil, fmt.Errorf("building security context for hook %s: %w", hookName, err)
+	}
 	resources := corev1.ResourceRequirements{
 		Requests: corev1.ResourceList{
 			corev1.ResourceCPU:    resource.MustParse("200m"),
@@ -374,6 +376,7 @@ func generateJobForHook(hookName string, hookSpec *executionv1.ScanCompletionHoo
 					ServiceAccountName: serviceAccountName,
 					RestartPolicy:      corev1.RestartPolicyNever,
 					ImagePullSecrets:   hookSpec.ImagePullSecrets,
+					SecurityContext:    hookSpec.PodSecurityContext.DeepCopy(),
 					Containers: []corev1.Container{
 						{
 							Name:            "hook",
@@ -382,15 +385,7 @@ func generateJobForHook(hookName string, hookSpec *executionv1.ScanCompletionHoo
 							Env:             append(standardEnvVars, hookSpec.Env...),
 							ImagePullPolicy: hookSpec.ImagePullPolicy,
 							Resources:       resources,
-							SecurityContext: &corev1.SecurityContext{
-								RunAsNonRoot:             &truePointer,
-								AllowPrivilegeEscalation: &falsePointer,
-								ReadOnlyRootFilesystem:   &truePointer,
-								Privileged:               &falsePointer,
-								Capabilities: &corev1.Capabilities{
-									Drop: []corev1.Capability{"ALL"},
-								},
-							},
+							SecurityContext: securityContext,
 						},
 					},
 				},
@@ -428,7 +423,7 @@ func generateJobForHook(hookName string, hookSpec *executionv1.ScanCompletionHoo
 	} else {
 		job.Spec.Template.Spec.Tolerations = hookSpec.Tolerations
 	}
-	return job
+	return job, nil
 }
 
 func (r *ScanReconciler) createJobForHook(hookName string, hookSpec *executionv1.ScanCompletionHookSpec, scan *executionv1.Scan, cliArgs []string) (string, error) {
@@ -461,7 +456,10 @@ func (r *ScanReconciler) createJobForHook(hookName string, hookSpec *executionv1
 		)
 	}
 
-	job := generateJobForHook(hookName, hookSpec, scan, cliArgs, serviceAccountName)
+	job, err := generateJobForHook(hookName, hookSpec, scan, cliArgs, serviceAccountName)
+	if err != nil {
+		return "", err
+	}
 
 	if err := ctrl.SetControllerReference(scan, job, r.Scheme); err != nil {
 		r.Log.Error(err, "Unable to set controllerReference on job", "job", job)
