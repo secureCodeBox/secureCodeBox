@@ -65,6 +65,13 @@ type ScanCompletionHookSpec struct {
 	// Resources lets you control resource limits and requests for the parser container. See https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
 	// +kubebuilder:default={requests:{cpu:"200m",memory:"100Mi"},limits:{cpu:"400m",memory:"200Mi"}}
 	Resources corev1.ResourceRequirements `json:"resources,omitempty"`
+
+	// PodSecurityContext sets the security context of the hook Pod.
+	// +optional
+	PodSecurityContext *corev1.PodSecurityContext `json:"podSecurityContext,omitempty"`
+	// SecurityContext is merged over the hook container's default security context: fields set here replace the defaults and the others keep them.
+	// +optional
+	SecurityContext *corev1.SecurityContext `json:"securityContext,omitempty"`
 }
 
 // ScanCompletionHookStatus defines the observed state of ScanCompletionHook

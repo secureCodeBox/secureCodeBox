@@ -119,8 +119,10 @@ func (r *ScanReconciler) startParser(scan *executionv1.Scan) error {
 	labels["securecodebox.io/job-type"] = "parser"
 	automountServiceAccountToken := true
 	var backOffLimit int32 = 3
-	truePointer := true
-	falsePointer := false
+	securityContext, err := containerSecurityContext(parseDefinitionSpec.SecurityContext)
+	if err != nil {
+		return fmt.Errorf("building parser security context: %w", err)
+	}
 
 	resources := corev1.ResourceRequirements{
 		Requests: corev1.ResourceList{
@@ -161,6 +163,7 @@ func (r *ScanReconciler) startParser(scan *executionv1.Scan) error {
 					RestartPolicy:      corev1.RestartPolicyNever,
 					ServiceAccountName: "parser",
 					ImagePullSecrets:   parseDefinitionSpec.ImagePullSecrets,
+					SecurityContext:    parseDefinitionSpec.PodSecurityContext.DeepCopy(),
 					Containers: []corev1.Container{
 						{
 							Name:  "parser",
@@ -185,17 +188,7 @@ func (r *ScanReconciler) startParser(scan *executionv1.Scan) error {
 							},
 							ImagePullPolicy: parseDefinitionSpec.ImagePullPolicy,
 							Resources:       resources,
-							SecurityContext: &corev1.SecurityContext{
-								RunAsUser:                parseDefinitionSpec.RunAsUser,
-								RunAsGroup:               parseDefinitionSpec.RunAsGroup,
-								RunAsNonRoot:             &truePointer,
-								AllowPrivilegeEscalation: &falsePointer,
-								ReadOnlyRootFilesystem:   &truePointer,
-								Privileged:               &falsePointer,
-								Capabilities: &corev1.Capabilities{
-									Drop: []corev1.Capability{"ALL"},
-								},
-							},
+							SecurityContext: securityContext,
 						},
 					},
 					AutomountServiceAccountToken: &automountServiceAccountToken,

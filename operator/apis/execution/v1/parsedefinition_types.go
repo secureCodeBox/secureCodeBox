@@ -26,14 +26,12 @@ type ParseDefinitionSpec struct {
 	// Image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
 	ImagePullPolicy corev1.PullPolicy `json:"imagePullPolicy,omitempty"`
 
-	// RunAsUser sets the numeric UID of the parser container.
-	// +kubebuilder:validation:Minimum=1
+	// PodSecurityContext sets the security context of the parser Pod.
 	// +optional
-	RunAsUser *int64 `json:"runAsUser,omitempty"`
-	// RunAsGroup sets the numeric primary GID of the parser container.
-	// +kubebuilder:validation:Minimum=0
+	PodSecurityContext *corev1.PodSecurityContext `json:"podSecurityContext,omitempty"`
+	// SecurityContext is merged over the parser container's default security context: fields set here replace the defaults and the others keep them.
 	// +optional
-	RunAsGroup *int64 `json:"runAsGroup,omitempty"`
+	SecurityContext *corev1.SecurityContext `json:"securityContext,omitempty"`
 
 	// ActiveDeadlineSeconds limits the execution time of the parser Job, including retries.
 	// +kubebuilder:validation:Minimum=1
