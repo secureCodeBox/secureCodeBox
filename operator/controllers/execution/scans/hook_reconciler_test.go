@@ -42,7 +42,8 @@ var _ = Describe("generateJobForHook", func() {
 	})
 
 	It("should generate a job with correct basic properties", func() {
-		job := generateJobForHook(hookName, hookSpec, scan, cliArgs, serviceAccountName)
+		job, err := generateJobForHook(hookName, hookSpec, scan, cliArgs, serviceAccountName)
+		Expect(err).NotTo(HaveOccurred())
 
 		Expect(job.ObjectMeta.GenerateName).To(HavePrefix(fmt.Sprintf("%s-%s", hookName, scan.Name)))
 		Expect(job.ObjectMeta.Namespace).To(Equal(scan.Namespace))
@@ -52,19 +53,22 @@ var _ = Describe("generateJobForHook", func() {
 	})
 
 	It("should set correct labels based on hook type", func() {
-		job := generateJobForHook(hookName, hookSpec, scan, cliArgs, serviceAccountName)
+		job, err := generateJobForHook(hookName, hookSpec, scan, cliArgs, serviceAccountName)
+		Expect(err).NotTo(HaveOccurred())
 
 		Expect(job.ObjectMeta.Labels["securecodebox.io/job-type"]).To(Equal("read-and-write-hook"))
 		Expect(job.ObjectMeta.Labels["securecodebox.io/hook-name"]).To(Equal(hookName))
 
 		hookSpec.Type = executionv1.ReadOnly
-		job = generateJobForHook(hookName, hookSpec, scan, cliArgs, serviceAccountName)
+		job, err = generateJobForHook(hookName, hookSpec, scan, cliArgs, serviceAccountName)
+		Expect(err).NotTo(HaveOccurred())
 
 		Expect(job.ObjectMeta.Labels["securecodebox.io/job-type"]).To(Equal("read-only-hook"))
 	})
 
 	It("should set default resource requirements if not specified", func() {
-		job := generateJobForHook(hookName, hookSpec, scan, cliArgs, serviceAccountName)
+		job, err := generateJobForHook(hookName, hookSpec, scan, cliArgs, serviceAccountName)
+		Expect(err).NotTo(HaveOccurred())
 
 		Expect(job.Spec.Template.Spec.Containers[0].Resources.Requests[corev1.ResourceCPU]).To(Equal(resource.MustParse("200m")))
 		Expect(job.Spec.Template.Spec.Containers[0].Resources.Requests[corev1.ResourceMemory]).To(Equal(resource.MustParse("100Mi")))
@@ -84,14 +88,16 @@ var _ = Describe("generateJobForHook", func() {
 			},
 		}
 
-		job := generateJobForHook(hookName, hookSpec, scan, cliArgs, serviceAccountName)
+		job, err := generateJobForHook(hookName, hookSpec, scan, cliArgs, serviceAccountName)
+		Expect(err).NotTo(HaveOccurred())
 
 		Expect(job.Spec.Template.Spec.Containers[0].Resources).To(Equal(hookSpec.Resources))
 	})
 
 	Context("Environment Variables", func() {
 		It("should include standard environment variables", func() {
-			job := generateJobForHook(hookName, hookSpec, scan, cliArgs, serviceAccountName)
+			job, err := generateJobForHook(hookName, hookSpec, scan, cliArgs, serviceAccountName)
+			Expect(err).NotTo(HaveOccurred())
 
 			envVars := job.Spec.Template.Spec.Containers[0].Env
 			Expect(envVars).To(ContainElement(corev1.EnvVar{
@@ -113,7 +119,8 @@ var _ = Describe("generateJobForHook", func() {
 				{Name: "TEST_ENV", Value: "test-value"},
 			}
 
-			job := generateJobForHook(hookName, hookSpec, scan, cliArgs, serviceAccountName)
+			job, err := generateJobForHook(hookName, hookSpec, scan, cliArgs, serviceAccountName)
+			Expect(err).NotTo(HaveOccurred())
 
 			envVars := job.Spec.Template.Spec.Containers[0].Env
 			Expect(envVars).To(Equal(

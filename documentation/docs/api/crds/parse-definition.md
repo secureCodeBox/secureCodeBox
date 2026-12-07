@@ -49,6 +49,29 @@ This helps the parser understand how to process the input data.
 `ttlSecondsAfterFinished` can be used to automatically delete the completed Kubernetes Job used to run the parser.
 This sets the `ttlSecondsAfterFinished` field on the created Job. This requires your cluster to have the [TTLAfterFinished](https://kubernetes.io/docs/concepts/workloads/controllers/ttlafterfinished/) feature gate enabled.
 
+### ActiveDeadlineSeconds (Optional)
+
+`activeDeadlineSeconds` limits the total execution time of the parser Job, including retries.
+The value must be a positive integer in seconds. When it is omitted, the operator sets no execution deadline.
+This is independent of `ttlSecondsAfterFinished`, which controls retention after the Job finishes.
+
+### PodSecurityContext and SecurityContext (Optional)
+
+`podSecurityContext` sets the security context of the parser Pod, for example its `fsGroup` or seccomp profile.
+
+`securityContext` is merged over the parser container's default security context, which runs as a non-root user with a read-only root filesystem, no privilege escalation and all capabilities dropped.
+Fields set in `securityContext` replace the defaults and the others keep them, so setting only `runAsUser` keeps the rest of the defaults.
+Nested objects merge field by field: adding `capabilities.add` keeps `capabilities.drop: ["ALL"]`, while a list you set, such as `capabilities.drop`, replaces the default list.
+
+```yaml
+podSecurityContext:
+  fsGroup: 1001
+securityContext:
+  runAsUser: 1001
+  runAsGroup: 1001
+activeDeadlineSeconds: 600
+```
+
 ### ScopeLimiterAliases (Optional)
 
 `scopeLimiterAliases` can be used in combination with `scopeLimiter` to create aliases for fields in findings.
