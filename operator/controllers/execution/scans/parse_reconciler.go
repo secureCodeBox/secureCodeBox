@@ -105,12 +105,15 @@ func (r *ScanReconciler) startParser(scan *executionv1.Scan) error {
 			Verbs:     []string{"get"},
 		},
 	}
-	r.ensureServiceAccountExists(
+	err = r.ensureServiceAccountExists(
 		scan.Namespace,
 		"parser",
 		"Parser need to access the status of Scans to update how many findings have been identified",
 		rules,
 	)
+	if err != nil {
+		return err
+	}
 
 	labels := scan.ObjectMeta.DeepCopy().Labels
 	if labels == nil {
