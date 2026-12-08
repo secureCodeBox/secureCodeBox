@@ -4,7 +4,7 @@
 
 module github.com/secureCodeBox/secureCodeBox/lurker
 
-go 1.27.4
+go 1.27.5
 
 require (
 	k8s.io/api v0.37.3
