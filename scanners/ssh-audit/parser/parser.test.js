@@ -35,4 +35,16 @@ test("ssh-audit parser parses a result into proper findings for an example with 
   const findings = await parse(hosts);
   expect(validateParser(findings)).toBeUndefined();
   expect(findings).toMatchSnapshot();
+
+  // The port belongs into the attributes object. A top-level port must be
+  // rejected by the finding schema, which forbids unknown top-level fields.
+  const [serviceFinding] = findings;
+  const withTopLevelPort = {
+    ...serviceFinding,
+    port: serviceFinding.attributes.port,
+  };
+  expect(() => validateParser([withTopLevelPort])).toThrow(
+    /additionalProperties/,
+  );
+  expect(() => validateParser([withTopLevelPort])).toThrow(/"port"/);
 });

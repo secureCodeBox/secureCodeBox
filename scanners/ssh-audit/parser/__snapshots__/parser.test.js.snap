@@ -351,6 +351,7 @@ exports[`ssh-audit parser parses a result into proper findings for dummy-ssh 1`]
           },
         },
       ],
+      "port": "22",
       "server_banner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu-4ubuntu2.8",
       "ssh_lib_cpe": "OpenSSH_7.2p2",
       "ssh_version": "2.0",
@@ -360,7 +361,6 @@ exports[`ssh-audit parser parses a result into proper findings for dummy-ssh 1`]
     "location": "ssh://dummy-ssh.demo-targets.svc",
     "name": "SSH Service",
     "osi_layer": "APPLICATION",
-    "port": "22",
     "severity": "INFORMATIONAL",
   },
   {
@@ -735,6 +735,7 @@ exports[`ssh-audit parser parses a result into proper findings for an example wi
           },
         },
       ],
+      "port": "29683",
       "server_banner": "SSH-2.0-OpenSSH_8.9p1",
       "ssh_lib_cpe": "OpenSSH_8.9p1",
       "ssh_version": "2.0",
@@ -744,7 +745,6 @@ exports[`ssh-audit parser parses a result into proper findings for an example wi
     "location": "ssh://127.0.0.1",
     "name": "SSH Service",
     "osi_layer": "APPLICATION",
-    "port": "29683",
     "severity": "INFORMATIONAL",
   },
   {
