@@ -21,6 +21,7 @@ test("WPScan parser parses a successfully scan result with at least one informat
     [
       {
         "attributes": {
+          "confidence": 100,
           "hostname": "https://www.example.com/",
           "ip_addresses": [
             "192.168.200.100",
@@ -39,7 +40,6 @@ test("WPScan parser parses a successfully scan result with at least one informat
           "wpscan_version": "3.8.1",
         },
         "category": "WordPress Service",
-        "confidence": 100,
         "description": "WordPress Service Information",
         "identified_at": "2020-06-06T21:52:22.000Z",
         "location": "https://www.example.com/",
@@ -50,6 +50,7 @@ test("WPScan parser parses a successfully scan result with at least one informat
       },
       {
         "attributes": {
+          "confidence": 100,
           "hostname": "https://www.example.com/",
           "wp_confirmed_by": {},
           "wp_found_by": "Headers (Passive Detection)",
@@ -58,7 +59,6 @@ test("WPScan parser parses a successfully scan result with at least one informat
           ],
         },
         "category": "WordPress headers",
-        "confidence": 100,
         "description": "Headers",
         "location": "https://www.example.com/",
         "name": "WordPress finding 'headers'",
@@ -68,6 +68,7 @@ test("WPScan parser parses a successfully scan result with at least one informat
       },
       {
         "attributes": {
+          "confidence": 100,
           "hostname": "https://www.example.com/",
           "wp_confirmed_by": {},
           "wp_found_by": "Robots Txt (Aggressive Detection)",
@@ -77,7 +78,6 @@ test("WPScan parser parses a successfully scan result with at least one informat
           ],
         },
         "category": "WordPress robots_txt",
-        "confidence": 100,
         "description": "https://www.example.com/robots.txt",
         "location": "https://www.example.com/robots.txt",
         "name": "WordPress finding 'robots_txt'",
@@ -87,13 +87,13 @@ test("WPScan parser parses a successfully scan result with at least one informat
       },
       {
         "attributes": {
+          "confidence": 100,
           "hostname": "https://www.example.com/",
           "wp_confirmed_by": {},
           "wp_found_by": "Direct Access (Aggressive Detection)",
           "wp_interesting_entries": [],
         },
         "category": "WordPress readme",
-        "confidence": 100,
         "description": "https://www.example.com/readme.html",
         "location": "https://www.example.com/readme.html",
         "name": "WordPress finding 'readme'",
@@ -103,13 +103,13 @@ test("WPScan parser parses a successfully scan result with at least one informat
       },
       {
         "attributes": {
+          "confidence": 80,
           "hostname": "https://www.example.com/",
           "wp_confirmed_by": {},
           "wp_found_by": "Direct Access (Aggressive Detection)",
           "wp_interesting_entries": [],
         },
         "category": "WordPress mu_plugins",
-        "confidence": 80,
         "description": "This site has 'Must Use Plugins': https://www.example.com/wp-content/mu-plugins/",
         "location": "https://www.example.com/wp-content/mu-plugins/",
         "name": "WordPress finding 'mu_plugins'",
@@ -124,13 +124,13 @@ test("WPScan parser parses a successfully scan result with at least one informat
       },
       {
         "attributes": {
+          "confidence": 60,
           "hostname": "https://www.example.com/",
           "wp_confirmed_by": {},
           "wp_found_by": "Direct Access (Aggressive Detection)",
           "wp_interesting_entries": [],
         },
         "category": "WordPress wp_cron",
-        "confidence": 60,
         "description": "The external WP-Cron seems to be enabled: https://www.example.com/wp-cron.php",
         "location": "https://www.example.com/wp-cron.php",
         "name": "WordPress finding 'wp_cron'",
@@ -165,6 +165,7 @@ test("WPScan parser parses a scan result file without a detected wp version corr
     [
       {
         "attributes": {
+          "confidence": undefined,
           "hostname": "https://wp.example.com/",
           "ip_addresses": [
             "203.0.113.42",
@@ -180,7 +181,6 @@ test("WPScan parser parses a scan result file without a detected wp version corr
           "wpscan_version": "3.8.17",
         },
         "category": "WordPress Service",
-        "confidence": undefined,
         "description": "WordPress Service Information",
         "identified_at": "2021-05-17T14:18:06.000Z",
         "location": "https://wp.example.com/",
@@ -191,6 +191,7 @@ test("WPScan parser parses a scan result file without a detected wp version corr
       },
       {
         "attributes": {
+          "confidence": 100,
           "hostname": "https://wp.example.com/",
           "wp_confirmed_by": {},
           "wp_found_by": "Headers (Passive Detection)",
@@ -200,7 +201,6 @@ test("WPScan parser parses a scan result file without a detected wp version corr
           ],
         },
         "category": "WordPress headers",
-        "confidence": 100,
         "description": "Headers",
         "location": "https://wp.example.com/",
         "name": "WordPress finding 'headers'",
@@ -210,6 +210,7 @@ test("WPScan parser parses a scan result file without a detected wp version corr
       },
       {
         "attributes": {
+          "confidence": 100,
           "hostname": "https://wp.example.com/",
           "wp_confirmed_by": {},
           "wp_found_by": "Robots Txt (Aggressive Detection)",
@@ -219,7 +220,6 @@ test("WPScan parser parses a scan result file without a detected wp version corr
           ],
         },
         "category": "WordPress robots_txt",
-        "confidence": 100,
         "description": "robots.txt found: https://wp.example.com/robots.txt",
         "location": "https://wp.example.com/robots.txt",
         "name": "WordPress finding 'robots_txt'",
@@ -229,13 +229,13 @@ test("WPScan parser parses a scan result file without a detected wp version corr
       },
       {
         "attributes": {
+          "confidence": 100,
           "hostname": "https://wp.example.com/",
           "wp_confirmed_by": {},
           "wp_found_by": "Direct Access (Aggressive Detection)",
           "wp_interesting_entries": [],
         },
         "category": "WordPress readme",
-        "confidence": 100,
         "description": "WordPress readme found: https://wp.example.com/readme.html",
         "location": "https://wp.example.com/readme.html",
         "name": "WordPress finding 'readme'",
@@ -245,13 +245,13 @@ test("WPScan parser parses a scan result file without a detected wp version corr
       },
       {
         "attributes": {
+          "confidence": 80,
           "hostname": "https://wp.example.com/",
           "wp_confirmed_by": {},
           "wp_found_by": "Direct Access (Aggressive Detection)",
           "wp_interesting_entries": [],
         },
         "category": "WordPress mu_plugins",
-        "confidence": 80,
         "description": "This site has 'Must Use Plugins': https://wp.example.com/wp-content/mu-plugins/",
         "location": "https://wp.example.com/wp-content/mu-plugins/",
         "name": "WordPress finding 'mu_plugins'",
@@ -266,13 +266,13 @@ test("WPScan parser parses a scan result file without a detected wp version corr
       },
       {
         "attributes": {
+          "confidence": 60,
           "hostname": "https://wp.example.com/",
           "wp_confirmed_by": {},
           "wp_found_by": "Direct Access (Aggressive Detection)",
           "wp_interesting_entries": [],
         },
         "category": "WordPress wp_cron",
-        "confidence": 60,
         "description": "The external WP-Cron seems to be enabled: https://wp.example.com/wp-cron.php",
         "location": "https://wp.example.com/wp-cron.php",
         "name": "WordPress finding 'wp_cron'",
@@ -318,6 +318,7 @@ test("should properly parse a scan result without plugins detection", async () =
     [
       {
         "attributes": {
+          "confidence": 100,
           "hostname": "http://old-wordpress.demo-targets.svc/",
           "ip_addresses": [
             "10.96.236.51",
@@ -342,7 +343,6 @@ test("should properly parse a scan result without plugins detection", async () =
           "wpscan_version": "4.0.0",
         },
         "category": "WordPress Service",
-        "confidence": 100,
         "description": "WordPress Service Information",
         "identified_at": "2026-06-12T15:18:15.000Z",
         "location": "http://old-wordpress.demo-targets.svc/",
@@ -353,6 +353,7 @@ test("should properly parse a scan result without plugins detection", async () =
       },
       {
         "attributes": {
+          "confidence": 100,
           "hostname": "http://old-wordpress.demo-targets.svc/",
           "wp_confirmed_by": {},
           "wp_found_by": "Headers (Passive Detection)",
@@ -362,7 +363,6 @@ test("should properly parse a scan result without plugins detection", async () =
           ],
         },
         "category": "WordPress headers",
-        "confidence": 100,
         "description": "Headers",
         "location": "http://old-wordpress.demo-targets.svc/",
         "name": "WordPress finding 'headers'",
@@ -372,13 +372,13 @@ test("should properly parse a scan result without plugins detection", async () =
       },
       {
         "attributes": {
+          "confidence": 100,
           "hostname": "http://old-wordpress.demo-targets.svc/",
           "wp_confirmed_by": {},
           "wp_found_by": "Direct Access (Aggressive Detection)",
           "wp_interesting_entries": [],
         },
         "category": "WordPress xmlrpc",
-        "confidence": 100,
         "description": "XML-RPC seems to be enabled: http://old-wordpress.demo-targets.svc/xmlrpc.php",
         "location": "http://old-wordpress.demo-targets.svc/xmlrpc.php",
         "name": "WordPress finding 'xmlrpc'",
@@ -409,13 +409,13 @@ test("should properly parse a scan result without plugins detection", async () =
       },
       {
         "attributes": {
+          "confidence": 100,
           "hostname": "http://old-wordpress.demo-targets.svc/",
           "wp_confirmed_by": {},
           "wp_found_by": "Direct Access (Aggressive Detection)",
           "wp_interesting_entries": [],
         },
         "category": "WordPress readme",
-        "confidence": 100,
         "description": "WordPress readme found: http://old-wordpress.demo-targets.svc/readme.html",
         "location": "http://old-wordpress.demo-targets.svc/readme.html",
         "name": "WordPress finding 'readme'",
@@ -425,13 +425,13 @@ test("should properly parse a scan result without plugins detection", async () =
       },
       {
         "attributes": {
+          "confidence": 60,
           "hostname": "http://old-wordpress.demo-targets.svc/",
           "wp_confirmed_by": {},
           "wp_found_by": "Direct Access (Aggressive Detection)",
           "wp_interesting_entries": [],
         },
         "category": "WordPress wp_cron",
-        "confidence": 60,
         "description": "The external WP-Cron seems to be enabled: http://old-wordpress.demo-targets.svc/wp-cron.php",
         "location": "http://old-wordpress.demo-targets.svc/wp-cron.php",
         "name": "WordPress finding 'wp_cron'",

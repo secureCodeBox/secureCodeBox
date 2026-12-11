@@ -10,9 +10,9 @@
     "osi_layer": "APPLICATION",
     "severity": "INFORMATIONAL",
     "location": "ssh://dummy-ssh.demo-targets.svc",
-    "port": "22",
     "attributes":
       {
+        "port": "22",
         "hostname": "dummy-ssh.demo-targets.svc",
         "ip_address": null,
         "server_banner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu-4ubuntu2.8",

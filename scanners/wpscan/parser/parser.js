@@ -70,8 +70,8 @@ export async function parse(scanResults) {
     osi_layer: "APPLICATION",
     severity: "INFORMATIONAL",
     references: null,
-    confidence: report.version?.confidence,
     attributes: {
+      confidence: report.version?.confidence,
       hostname: targetUrl,
       ip_addresses: [targetIp],
       wpscan_version: wpscanVersion,
@@ -106,9 +106,9 @@ export async function parse(scanResults) {
         location: interestingFinding.url,
         osi_layer: "APPLICATION",
         severity: "INFORMATIONAL",
-        confidence: interestingFinding.confidence,
         references: references.length > 0 ? references : null,
         attributes: {
+          confidence: interestingFinding.confidence,
           hostname: targetUrl,
           wp_interesting_entries: interestingFinding.interesting_entries,
           wp_found_by: interestingFinding.found_by,
