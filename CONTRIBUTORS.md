@@ -65,3 +65,4 @@ Committing with `git commit -s` will add the sign-off at the end of the commit m
 - Matus Szepe <mazmart@gmail.com>
 - Felix Bäuml <felix.baeuml@iteratec.com>
 - Matt Van Horn <455140+mvanhorn@users.noreply.github.com>
+- Toni Menzel <toni.menzel@rebaze.com>
