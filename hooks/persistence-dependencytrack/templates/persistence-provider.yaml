@@ -25,6 +25,18 @@ spec:
         secretKeyRef:
           name: {{ .Values.dependencytrack.authentication.userSecret }}
           key: {{ .Values.dependencytrack.authentication.apiKeyKey }}
+    {{- with .Values.dependencytrack.parent.name }}
+    - name: DEPENDENCYTRACK_PARENT_NAME
+      value: {{ . | quote }}
+    {{- end }}
+    {{- with .Values.dependencytrack.parent.version }}
+    - name: DEPENDENCYTRACK_PARENT_VERSION
+      value: {{ . | quote }}
+    {{- end }}
+    {{- with .Values.dependencytrack.parent.uuid }}
+    - name: DEPENDENCYTRACK_PARENT_UUID
+      value: {{ . | quote }}
+    {{- end }}
   affinity: {{- toYaml .Values.hook.affinity | nindent 4 }}
   tolerations: {{- toYaml .Values.hook.tolerations | nindent 4 }}
   {{- with .Values.imagePullSecrets }}

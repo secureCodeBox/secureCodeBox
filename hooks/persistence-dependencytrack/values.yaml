@@ -47,3 +47,11 @@ dependencytrack:
     userSecret: dependencytrack-credentials
     # -- Name of the apikey key in the `userSecret` secret.
     apiKeyKey: apikey # what a name 🙃
+  # Parent project to create new projects under, e.g. one parent per namespace. It must already exist.
+  parent:
+    # -- Name of an existing parent project to create new projects under
+    name: ""
+    # -- Version of the parent project, only used together with `dependencytrack.parent.name`
+    version: ""
+    # -- UUID of an existing parent project, takes precedence over `dependencytrack.parent.name`
+    uuid: ""

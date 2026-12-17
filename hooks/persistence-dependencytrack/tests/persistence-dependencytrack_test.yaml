@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: the secureCodeBox authors
+#
+# SPDX-License-Identifier: Apache-2.0
+
+suite: Parent project
+templates:
+  - templates/persistence-provider.yaml
+tests:
+  - it: sets no parent by default
+    asserts:
+      - lengthEqual: {path: spec.env, count: 2}
+  - it: passes the parent project to the hook
+    set:
+      dependencytrack:
+        parent: {name: prod/shop, version: "1.0", uuid: 7d4c1e2a-3b5f-4c6d-8e9f-0a1b2c3d4e5f}
+    asserts:
+      - contains: {path: spec.env, content: {name: DEPENDENCYTRACK_PARENT_NAME, value: prod/shop}}
+      - contains: {path: spec.env, content: {name: DEPENDENCYTRACK_PARENT_VERSION, value: "1.0"}}
+      - contains: {path: spec.env, content: {name: DEPENDENCYTRACK_PARENT_UUID, value: 7d4c1e2a-3b5f-4c6d-8e9f-0a1b2c3d4e5f}}

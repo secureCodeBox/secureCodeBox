@@ -210,3 +210,60 @@ test.each([
     expect(fetch.mock.calls[0][1].body.get("projectVersion")).toBe(version);
   },
 );
+
+describe("parent project from the hook configuration", () => {
+  const result = {
+    bomFormat: "CycloneDX",
+    metadata: { component: { name: "bkimminich/juice-shop:v15.0.0" } },
+  };
+  const scan = {
+    metadata: {
+      uid: "0b5c3f4e-6a49-4a8e-9f5e-1d2b3c4d5e6f",
+      name: "demo-sbom",
+    },
+    status: { rawResultType: "sbom-cyclonedx" },
+  };
+
+  async function upload(parent) {
+    await handle({
+      getRawResults: async () => JSON.stringify(result),
+      scan,
+      apiKey: "verysecretgitleaksplsignore",
+      baseUrl: "http://example.com/foo/bar",
+      fetch,
+      parent,
+    });
+    return fetch.mock.calls[0][1].body;
+  }
+
+  test("should send no parent if none is configured", async () => {
+    const body = await upload({});
+
+    expect([...body.keys()].sort()).toEqual([
+      "autoCreate",
+      "bom",
+      "projectName",
+      "projectVersion",
+    ]);
+  });
+
+  test("should send parent name and version", async () => {
+    const body = await upload({ name: "prod/shop", version: "1.0" });
+
+    expect(body.get("parentName")).toBe("prod/shop");
+    expect(body.get("parentVersion")).toBe("1.0");
+    expect(body.has("parentUUID")).toBe(false);
+  });
+
+  test("should prefer the parent UUID over the parent name", async () => {
+    const body = await upload({
+      name: "prod/shop",
+      version: "1.0",
+      uuid: "7d4c1e2a-3b5f-4c6d-8e9f-0a1b2c3d4e5f",
+    });
+
+    expect(body.get("parentUUID")).toBe("7d4c1e2a-3b5f-4c6d-8e9f-0a1b2c3d4e5f");
+    expect(body.has("parentName")).toBe(false);
+    expect(body.has("parentVersion")).toBe(false);
+  });
+});

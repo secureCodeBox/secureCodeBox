@@ -57,6 +57,20 @@ For more fine grained control how the projects are matched, you can configure th
 | -------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------- |
 | `dependencytrack.securecodebox.io/project-name`    | Name of the Project    | Repository Name of the Docker Image                                             |
 | `dependencytrack.securecodebox.io/project-version` | Version of the Project | Image Tag if avialable, otherwise Image Digest if available, otherwise `latest` |
+
+### Parent Project
+
+To create new projects below an existing parent project, e.g. one parent project per namespace, set `dependencytrack.parent.name` (plus `dependencytrack.parent.version` if the parent has a version) or `dependencytrack.parent.uuid` when installing the hook:
+
+```bash
+helm upgrade --install dt oci://ghcr.io/securecodebox/helm/persistence-dependencytrack \
+    --set="dependencytrack.url=https://dependency-track-backend.default.svc" \
+    --set="dependencytrack.parent.name=my-namespace"
+```
+
+The parent project must already exist, otherwise Dependency-Track rejects the SBOM.
+Dependency-Track only sets the parent when it creates a project; projects that already exist keep their place.
+This requires Dependency-Track 4.8.0 or newer.
 {{- end }}
 
 {{- define "extra.scannerLinksSection" -}}
