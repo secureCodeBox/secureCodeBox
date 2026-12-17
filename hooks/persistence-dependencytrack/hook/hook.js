@@ -8,6 +8,11 @@ export async function handle({
   apiKey = process.env["DEPENDENCYTRACK_APIKEY"],
   baseUrl = process.env["DEPENDENCYTRACK_URL"],
   fetch = global.fetch,
+  parent = {
+    name: process.env["DEPENDENCYTRACK_PARENT_NAME"],
+    version: process.env["DEPENDENCYTRACK_PARENT_VERSION"],
+    uuid: process.env["DEPENDENCYTRACK_PARENT_UUID"],
+  },
 }) {
   if (scan.status.rawResultType !== "sbom-cyclonedx") {
     // Not an SBOM scan, cannot be handled by Dependency-Track, ignore
@@ -86,6 +91,16 @@ export async function handle({
   formData.append("projectName", name);
   formData.append("projectVersion", version);
   formData.append("bom", JSON.stringify(result));
+  // Create new projects below an existing parent project. Dependency-Track rejects the
+  // upload if the parent does not exist, and ignores it for projects that already exist.
+  if (parent.uuid) {
+    formData.append("parentUUID", parent.uuid);
+  } else if (parent.name) {
+    formData.append("parentName", parent.name);
+    if (parent.version) {
+      formData.append("parentVersion", parent.version);
+    }
+  }
 
   const url = baseUrl.replace(/\/$/, "") + "/api/v1/bom";
   console.log(`Uploading SBOM for name: ${name} version: ${version} to ${url}`);

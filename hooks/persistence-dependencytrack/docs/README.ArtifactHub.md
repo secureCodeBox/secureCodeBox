@@ -85,6 +85,20 @@ For more fine grained control how the projects are matched, you can configure th
 | `dependencytrack.securecodebox.io/project-name`    | Name of the Project    | Repository Name of the Docker Image                                             |
 | `dependencytrack.securecodebox.io/project-version` | Version of the Project | Image Tag if avialable, otherwise Image Digest if available, otherwise `latest` |
 
+### Parent Project
+
+To create new projects below an existing parent project, e.g. one parent project per namespace, set `dependencytrack.parent.name` (plus `dependencytrack.parent.version` if the parent has a version) or `dependencytrack.parent.uuid` when installing the hook:
+
+```bash
+helm upgrade --install dt oci://ghcr.io/securecodebox/helm/persistence-dependencytrack \
+    --set="dependencytrack.url=https://dependency-track-backend.default.svc" \
+    --set="dependencytrack.parent.name=my-namespace"
+```
+
+The parent project must already exist, otherwise Dependency-Track rejects the SBOM.
+Dependency-Track only sets the parent when it creates a project; projects that already exist keep their place.
+This requires Dependency-Track 4.8.0 or newer.
+
 ## Values
 
 | Key | Type | Default | Description |
@@ -92,6 +106,9 @@ For more fine grained control how the projects are matched, you can configure th
 | dependencytrack.authentication | object | `{"apiKeyKey":"apikey","userSecret":"dependencytrack-credentials"}` | Authentication information. Dependency-Track expects an API key, which can be generated for a team (see: https://docs.dependencytrack.org/integrations/rest-api/). The hook automatically creates missing projects, for that either the PORTFOLIO_MANAGEMENT or PROJECT_CREATION_UPLOAD permission is required. |
 | dependencytrack.authentication.apiKeyKey | string | `"apikey"` | Name of the apikey key in the `userSecret` secret. |
 | dependencytrack.authentication.userSecret | string | `"dependencytrack-credentials"` | Link a pre-existing generic secret with `apikey` key / value pair |
+| dependencytrack.parent.name | string | `""` | Name of an existing parent project to create new projects under |
+| dependencytrack.parent.uuid | string | `""` | UUID of an existing parent project, takes precedence over `dependencytrack.parent.name` |
+| dependencytrack.parent.version | string | `""` | Version of the parent project, only used together with `dependencytrack.parent.name` |
 | dependencytrack.url | string | `"http://dependency-track-backend.default.svc"` | Url to the Dependency-Track instance, make sure to use the backend url |
 | hook.affinity | object | `{}` | Optional affinity settings that control how the hook job is scheduled (see: https://kubernetes.io/docs/tasks/configure-pod-container/assign-pods-nodes-using-node-affinity/) |
 | hook.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images |
