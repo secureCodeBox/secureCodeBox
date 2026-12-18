@@ -127,7 +127,7 @@ tests:
           value: "false"
       - equal:
           path: spec.template.spec.containers[0].env[?(@.name=="S3_ENDPOINT")].value
-          value: "RELEASE-NAME-garage.NAMESPACE.svc.cluster.local"
+          value: "RELEASE-NAME-operator-garage.NAMESPACE.svc.cluster.local"
       - equal:
           path: spec.template.spec.containers[0].env[?(@.name=="S3_PORT")].value
           value: "3900"
@@ -144,7 +144,7 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.containers[0].env[?(@.name=="S3_ENDPOINT")].value
-          value: "RELEASE-NAME-garage.NAMESPACE.svc.custom.local"
+          value: "RELEASE-NAME-operator-garage.NAMESPACE.svc.custom.local"
   - it: configures manager deployment for external s3
     templates:
       - manager/manager.yaml
