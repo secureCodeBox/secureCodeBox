@@ -239,7 +239,7 @@ matches the snapshot:
                 - name: S3_USE_SSL
                   value: "false"
                 - name: S3_ENDPOINT
-                  value: RELEASE-NAME-garage.NAMESPACE.svc.cluster.local
+                  value: RELEASE-NAME-operator-garage.NAMESPACE.svc.cluster.local
                 - name: S3_PORT
                   value: "3900"
                 - name: MINIO_ACCESS_KEY
@@ -1010,7 +1010,7 @@ properly-renders-the-service-monitor-when-enabled:
                 - name: S3_USE_SSL
                   value: "false"
                 - name: S3_ENDPOINT
-                  value: RELEASE-NAME-garage.NAMESPACE.svc.cluster.local
+                  value: RELEASE-NAME-operator-garage.NAMESPACE.svc.cluster.local
                 - name: S3_PORT
                   value: "3900"
                 - name: MINIO_ACCESS_KEY
