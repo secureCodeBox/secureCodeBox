@@ -47,7 +47,6 @@ export function parse(fileContent) {
   const findings = partialFindings.map((partialFinding) => {
     return {
       osi_layer: "PRESENTATION",
-      reference: null,
       location,
       ...partialFinding,
       attributes: {

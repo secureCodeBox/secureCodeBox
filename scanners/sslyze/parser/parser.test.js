@@ -47,7 +47,6 @@ test("parses result file for www.securecodebox.io correctly", async () => {
         "mitigation": null,
         "name": "TLS Service",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "INFORMATIONAL",
       },
     ]
@@ -98,7 +97,6 @@ test("parses result file for tls-v1-0.badssl.com:1010 correctly", async () => {
         "mitigation": null,
         "name": "TLS Service",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "INFORMATIONAL",
       },
       {
@@ -117,7 +115,6 @@ test("parses result file for tls-v1-0.badssl.com:1010 correctly", async () => {
         "mitigation": "Upgrade to a higher tls version.",
         "name": "TLS Version TLS 1.0 is considered insecure",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "MEDIUM",
       },
     ]
@@ -186,7 +183,6 @@ test("parses result file for expired.badssl.com correctly", async () => {
         "mitigation": null,
         "name": "TLS Service",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "INFORMATIONAL",
       },
       {
@@ -205,7 +201,6 @@ test("parses result file for expired.badssl.com correctly", async () => {
         "mitigation": "Upgrade to a higher tls version.",
         "name": "TLS Version TLS 1.0 is considered insecure",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "MEDIUM",
       },
       {
@@ -224,7 +219,6 @@ test("parses result file for expired.badssl.com correctly", async () => {
         "mitigation": "Upgrade to a higher tls version.",
         "name": "TLS Version TLS 1.1 is considered insecure",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "MEDIUM",
       },
       {
@@ -242,7 +236,6 @@ test("parses result file for expired.badssl.com correctly", async () => {
         "mitigation": null,
         "name": "Expired Certificate",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "MEDIUM",
       },
     ]
@@ -308,7 +301,6 @@ test("parses result file for wrong.host.badssl.com correctly", async () => {
         "mitigation": null,
         "name": "TLS Service",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "INFORMATIONAL",
       },
       {
@@ -327,7 +319,6 @@ test("parses result file for wrong.host.badssl.com correctly", async () => {
         "mitigation": "Upgrade to a higher tls version.",
         "name": "TLS Version TLS 1.0 is considered insecure",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "MEDIUM",
       },
       {
@@ -346,7 +337,6 @@ test("parses result file for wrong.host.badssl.com correctly", async () => {
         "mitigation": "Upgrade to a higher tls version.",
         "name": "TLS Version TLS 1.1 is considered insecure",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "MEDIUM",
       },
       {
@@ -364,7 +354,6 @@ test("parses result file for wrong.host.badssl.com correctly", async () => {
         "mitigation": null,
         "name": "Invalid Hostname",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "MEDIUM",
       },
     ]
@@ -430,7 +419,6 @@ test("parses result file for untrusted-root.badssl.com correctly", async () => {
         "mitigation": null,
         "name": "TLS Service",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "INFORMATIONAL",
       },
       {
@@ -449,7 +437,6 @@ test("parses result file for untrusted-root.badssl.com correctly", async () => {
         "mitigation": "Upgrade to a higher tls version.",
         "name": "TLS Version TLS 1.0 is considered insecure",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "MEDIUM",
       },
       {
@@ -468,7 +455,6 @@ test("parses result file for untrusted-root.badssl.com correctly", async () => {
         "mitigation": "Upgrade to a higher tls version.",
         "name": "TLS Version TLS 1.1 is considered insecure",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "MEDIUM",
       },
       {
@@ -486,7 +472,6 @@ test("parses result file for untrusted-root.badssl.com correctly", async () => {
         "mitigation": null,
         "name": "Untrusted Certificate Root",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "MEDIUM",
       },
     ]
@@ -552,7 +537,6 @@ test("parses result file for self-signed.badssl.com correctly", async () => {
         "mitigation": null,
         "name": "TLS Service",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "INFORMATIONAL",
       },
       {
@@ -571,7 +555,6 @@ test("parses result file for self-signed.badssl.com correctly", async () => {
         "mitigation": "Upgrade to a higher tls version.",
         "name": "TLS Version TLS 1.0 is considered insecure",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "MEDIUM",
       },
       {
@@ -590,7 +573,6 @@ test("parses result file for self-signed.badssl.com correctly", async () => {
         "mitigation": "Upgrade to a higher tls version.",
         "name": "TLS Version TLS 1.1 is considered insecure",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "MEDIUM",
       },
       {
@@ -608,7 +590,6 @@ test("parses result file for self-signed.badssl.com correctly", async () => {
         "mitigation": null,
         "name": "Self-Signed Certificate",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "MEDIUM",
       },
     ]
@@ -661,7 +642,6 @@ test("parses result file for target without certificate_deployments correctly", 
         "mitigation": null,
         "name": "TLS Service",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "INFORMATIONAL",
       },
       {
@@ -679,7 +659,6 @@ test("parses result file for target without certificate_deployments correctly", 
         "mitigation": "Verify the integrity of the certificate, or inspect the certificate for custom or non-standard extensions.",
         "name": "ASN.1 Parsing Error",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "MEDIUM",
       },
     ]
@@ -748,7 +727,6 @@ test("parses result file with supplied CA file that validates successfully", asy
         "mitigation": null,
         "name": "TLS Service",
         "osi_layer": "PRESENTATION",
-        "reference": null,
         "severity": "INFORMATIONAL",
       },
     ]

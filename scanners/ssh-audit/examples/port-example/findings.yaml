@@ -10,9 +10,9 @@
     "osi_layer": "APPLICATION",
     "severity": "INFORMATIONAL",
     "location": "ssh://127.0.0.1",
-    "port": "29683",
     "attributes":
       {
+        "port": "29683",
         "hostname": "127.0.0.1",
         "ip_address": null,
         "server_banner": "SSH-2.0-OpenSSH_8.9p1",

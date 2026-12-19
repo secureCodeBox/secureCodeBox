@@ -20,7 +20,7 @@ The 'findings.json' file that contains these Findings complies with the followin
   "$defs": {
     "finding": {
       "type": "object",
-      "additionalProperties": true,
+      "additionalProperties": false,
       "properties": {
         "id": {
           "description": "The unique identifier for a Finding according to RFC4122.",
@@ -150,3 +150,26 @@ An example findings object is shown below:
     "parsed_at": "2023-04-05T15:46:46.601Z"
 }
 ```
+
+## Breaking Change: Unknown top-level fields are rejected
+
+:::caution Breaking Change
+This change targets the next major release. Findings with unknown top-level fields are rejected by the JSON Schema above (`additionalProperties: false`) and by the SDKs that decode findings.
+:::
+
+Only the top-level fields listed in the schema (`id`, `identified_at`, `parsed_at`, `name`, `description`, `category`, `severity`, `mitigation`, `references`, `attributes`, `location`, `osi_layer`, `scan`) are allowed on a finding. Any scanner-specific data must be placed inside the `attributes` object. `attributes` itself remains a free-form object, so any key is allowed there.
+
+**Parser authors:** If you maintain a custom parser, move scanner-specific fields into the `attributes` object of each finding. For example, a port must now be set as `attributes.port` instead of a top-level `port` field:
+
+```json
+{
+    "name": "SSH Service",
+    "category": "SSH Service",
+    "severity": "INFORMATIONAL",
+    "attributes": {
+        "port": "22"
+    }
+}
+```
+
+**Hook consumers:** Hooks that read the findings, like the Go hook SDK, decode findings strictly. Unknown top-level fields make the download fail with an error such as `json: unknown field "port"`. Read scanner-specific values from the `attributes` object instead.

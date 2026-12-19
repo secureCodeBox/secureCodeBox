@@ -264,10 +264,10 @@ export async function parse(fileContent) {
     osi_layer: "APPLICATION",
     severity: "INFORMATIONAL",
     location: location,
-    port: destination[1] || null,
     attributes: {
       hostname: hostname || null,
       ip_address: ipAddress || null,
+      port: destination[1] || null,
       server_banner: report.banner?.raw || null,
       ssh_version: report.banner?.protocol || null,
       ssh_lib_cpe: report.banner?.software,

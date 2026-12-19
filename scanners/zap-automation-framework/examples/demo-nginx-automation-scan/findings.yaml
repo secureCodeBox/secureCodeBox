@@ -6,7 +6,6 @@
   {
     "name": "Content Security Policy (CSP) Header Not Set",
     "description": "Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page — covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.",
-    "hint": null,
     "category": "Content Security Policy (CSP) Header Not Set",
     "location": "http://nginx.demo-targets.svc",
     "osi_layer": "APPLICATION",
@@ -51,6 +50,7 @@
     ],
     "mitigation": "Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.",
     "attributes": {
+      "hint": null,
       "hostname": "nginx.demo-targets.svc",
       "port": "80",
       "zap_confidence": "3",
@@ -101,7 +101,6 @@
   {
     "name": "X-Content-Type-Options Header Missing",
     "description": "The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.",
-    "hint": null,
     "category": "X-Content-Type-Options Header Missing",
     "location": "http://nginx.demo-targets.svc",
     "osi_layer": "APPLICATION",
@@ -126,6 +125,7 @@
     ],
     "mitigation": "Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.",
     "attributes": {
+      "hint": null,
       "hostname": "nginx.demo-targets.svc",
       "port": "80",
       "zap_confidence": "2",

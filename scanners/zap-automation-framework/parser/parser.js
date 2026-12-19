@@ -85,7 +85,6 @@ function createFindingFromAlert(alert, { location, host, port }) {
   return {
     name: stripHtmlTags(alert.name),
     description: stripHtmlTags(alert.desc),
-    hint: alert.hint || null,
     category: alert.alert || stripHtmlTags(alert.name),
     location,
     osi_layer: "APPLICATION",
@@ -95,6 +94,7 @@ function createFindingFromAlert(alert, { location, host, port }) {
     attributes: {
       hostname: host,
       port,
+      hint: alert.hint || null,
       zap_confidence: alert.confidence || null,
       zap_count: alert.count || null,
       zap_solution: stripHtmlTags(alert.solution) || null,

@@ -31,8 +31,8 @@ export async function parse({ vulnerabilities = [], nodes = [] }) {
       location: toValidUrl(location),
       severity: vulnerability.severity.toUpperCase(),
       category: vulnerability.category,
-      reference,
       attributes: {
+        reference,
         evidence: vulnerability.evidence,
         kubeHunterRule: vulnerability.hunter,
       },

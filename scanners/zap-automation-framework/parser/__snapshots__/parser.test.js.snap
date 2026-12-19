@@ -4,6 +4,7 @@ exports[`Parsing the juice-shop results. 1`] = `
 [
   {
     "attributes": {
+      "hint": null,
       "hostname": "juice-shop",
       "port": "3000",
       "zap_confidence": "2",
@@ -120,7 +121,6 @@ exports[`Parsing the juice-shop results. 1`] = `
     },
     "category": "Cross-Domain Misconfiguration",
     "description": "Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server",
-    "hint": null,
     "location": "http://juice-shop:3000",
     "mitigation": "Ensure that sensitive data is not available in an unauthenticated manner (using IP address white-listing, for instance).Configure the "Access-Control-Allow-Origin" HTTP header to a more restrictive set of domains, or remove all CORS headers entirely, to allow the web browser to enforce the Same Origin Policy (SOP) in a more restrictive manner.",
     "name": "Cross-Domain Misconfiguration",
@@ -143,6 +143,7 @@ exports[`Parsing the juice-shop results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "juice-shop",
       "port": "3000",
       "zap_confidence": "1",
@@ -254,7 +255,6 @@ exports[`Parsing the juice-shop results. 1`] = `
     },
     "category": "Cookie Poisoning",
     "description": "This check looks at user-supplied input in query string parameters and POST data to identify where cookie parameters might be controlled. This is called a cookie poisoning attack, and becomes exploitable when an attacker can manipulate the cookie in various ways. In some cases this will not be exploitable, however, allowing URL parameters to set cookie values is generally considered a bug.",
-    "hint": null,
     "location": "http://juice-shop:3000",
     "mitigation": "Do not allow user input to control cookie names and values. If some query string parameters must be set in cookie values, be sure to filter out semicolon's that can serve as name/value pair delimiters.",
     "name": "Cookie Poisoning",
@@ -277,6 +277,7 @@ exports[`Parsing the juice-shop results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "juice-shop",
       "port": "3000",
       "zap_confidence": "1",
@@ -393,7 +394,6 @@ exports[`Parsing the juice-shop results. 1`] = `
     },
     "category": "Timestamp Disclosure - Unix",
     "description": "A timestamp was disclosed by the application/web server - Unix",
-    "hint": null,
     "location": "http://juice-shop:3000",
     "mitigation": "Manually confirm that the timestamp data is not sensitive, and that the data cannot be aggregated to disclose exploitable patterns.",
     "name": "Timestamp Disclosure - Unix",
@@ -416,6 +416,7 @@ exports[`Parsing the juice-shop results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "juice-shop",
       "port": "3000",
       "zap_confidence": "3",
@@ -552,7 +553,6 @@ exports[`Parsing the juice-shop results. 1`] = `
     },
     "category": "Session ID in URL Rewrite",
     "description": "URL rewrite is used to track user session ID. The session ID may be disclosed via cross-site referer header. In addition, the session ID might be stored in browser history or server logs.",
-    "hint": null,
     "location": "http://juice-shop:3000",
     "mitigation": "For secure content, put session ID in a cookie. To be even more secure consider using a combination of cookie and URL rewrite.",
     "name": "Session ID in URL Rewrite",
@@ -575,6 +575,7 @@ exports[`Parsing the juice-shop results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "juice-shop",
       "port": "3000",
       "zap_confidence": "2",
@@ -626,7 +627,6 @@ exports[`Parsing the juice-shop results. 1`] = `
     },
     "category": "Modern Web Application",
     "description": "The application appears to be a modern web application. If you need to explore it automatically then the Ajax Spider may well be more effective than the standard one.",
-    "hint": null,
     "location": "http://juice-shop:3000",
     "mitigation": "This is an informational alert and so no changes are required.",
     "name": "Modern Web Application",
@@ -641,6 +641,7 @@ exports[`Parsing the juice-shop results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "juice-shop",
       "port": "3000",
       "zap_confidence": "1",
@@ -737,7 +738,6 @@ exports[`Parsing the juice-shop results. 1`] = `
     },
     "category": "Loosely Scoped Cookie",
     "description": "Cookies can be scoped by domain or path. This check is only concerned with domain scope.The domain scope applied to a cookie determines which domains can access it. For example, a cookie can be scoped strictly to a subdomain e.g. www.nottrusted.com, or loosely scoped to a parent domain e.g. nottrusted.com. In the latter case, any subdomain of nottrusted.com can access the cookie. Loosely scoped cookies are common in mega-applications like google.com and live.com. Cookies set from a subdomain like app.foo.bar are transmitted only to that domain by the browser. However, cookies scoped to a parent-level domain may be transmitted to the parent, or any subdomain of the parent.",
-    "hint": null,
     "location": "http://juice-shop:3000",
     "mitigation": "Always scope cookies to a FQDN (Fully Qualified Domain Name).",
     "name": "Loosely Scoped Cookie",
@@ -768,6 +768,7 @@ exports[`Parsing the juice-shop results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "juice-shop",
       "port": "3000",
       "zap_confidence": "2",
@@ -884,7 +885,6 @@ exports[`Parsing the juice-shop results. 1`] = `
     },
     "category": "X-Content-Type-Options Header Missing",
     "description": "The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.",
-    "hint": null,
     "location": "http://juice-shop:3000",
     "mitigation": "Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.",
     "name": "X-Content-Type-Options Header Missing",
@@ -911,6 +911,7 @@ exports[`Parsing the juice-shop results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "juice-shop",
       "port": "3000",
       "zap_confidence": "1",
@@ -955,7 +956,6 @@ exports[`Parsing the juice-shop results. 1`] = `
     },
     "category": "Information Disclosure - Suspicious Comments",
     "description": "The response appears to contain suspicious comments which may help an attacker. Note: Matches made within script blocks or files are against the entire content not only comments.",
-    "hint": null,
     "location": "http://juice-shop:3000",
     "mitigation": "Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.",
     "name": "Information Disclosure - Suspicious Comments",
@@ -978,6 +978,7 @@ exports[`Parsing the juice-shop results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "juice-shop",
       "port": "3000",
       "zap_confidence": "2",
@@ -1046,7 +1047,6 @@ exports[`Parsing the juice-shop results. 1`] = `
     },
     "category": "Content Security Policy (CSP) Header Not Set",
     "description": "Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page — covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.",
-    "hint": null,
     "location": "http://juice-shop:3000",
     "mitigation": "Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header, to achieve optimal browser support: "Content-Security-Policy" for Chrome 25+, Firefox 23+ and Safari 7+, "X-Content-Security-Policy" for Firefox 4.0+ and Internet Explorer 10+, and "X-WebKit-CSP" for Chrome 14+ and Safari 6+.",
     "name": "Content Security Policy (CSP) Header Not Set",
@@ -1093,6 +1093,7 @@ exports[`Parsing the juice-shop results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "juice-shop",
       "port": "3000",
       "zap_confidence": "2",
@@ -1145,7 +1146,6 @@ exports[`Parsing the juice-shop results. 1`] = `
     },
     "category": "Cross-Domain JavaScript Source File Inclusion",
     "description": "The page includes one or more script files from a third-party domain.",
-    "hint": null,
     "location": "http://juice-shop:3000",
     "mitigation": "Ensure JavaScript source files are loaded from only trusted sources, and the sources can't be controlled by end users of the application.",
     "name": "Cross-Domain JavaScript Source File Inclusion",
@@ -1168,6 +1168,7 @@ exports[`Parsing the juice-shop results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "juice-shop",
       "port": "3000",
       "zap_confidence": "2",
@@ -1194,7 +1195,6 @@ exports[`Parsing the juice-shop results. 1`] = `
     },
     "category": "X-Frame-Options Header Not Set",
     "description": "X-Frame-Options header is not included in the HTTP response to protect against 'ClickJacking' attacks.",
-    "hint": null,
     "location": "http://juice-shop:3000",
     "mitigation": "Most modern Web browsers support the X-Frame-Options HTTP header. Ensure it's set on all web pages returned by your site (if you expect the page to be framed only by pages on your server (e.g. it's part of a FRAMESET) then you'll want to use SAMEORIGIN, otherwise if you never expect the page to be framed, you should use DENY. ALLOW-FROM allows specific websites to frame the web page in supported web browsers).",
     "name": "X-Frame-Options Header Not Set",
@@ -1217,6 +1217,7 @@ exports[`Parsing the juice-shop results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "juice-shop",
       "port": "3000",
       "zap_confidence": "2",
@@ -1238,7 +1239,6 @@ exports[`Parsing the juice-shop results. 1`] = `
     },
     "category": "Private IP Disclosure",
     "description": "A private IP (such as 10.x.x.x, 172.x.x.x, 192.168.x.x) or an Amazon EC2 private hostname (for example, ip-10-0-56-78) has been found in the HTTP response body. This information might be helpful for further attacks targeting internal systems.",
-    "hint": null,
     "location": "http://juice-shop:3000",
     "mitigation": "Remove the private IP address from the HTTP response body.  For comments, use JSP/ASP/PHP comment instead of HTML/JavaScript comment which can be seen by client browsers.",
     "name": "Private IP Disclosure",
@@ -1266,6 +1266,7 @@ exports[`Parsing the example.com results. 1`] = `
 [
   {
     "attributes": {
+      "hint": null,
       "hostname": "example.com",
       "port": "80",
       "zap_confidence": "3",
@@ -1302,7 +1303,6 @@ exports[`Parsing the example.com results. 1`] = `
     },
     "category": "Server Leaks Version Information via "Server" HTTP Response Header Field",
     "description": "The web/application server is leaking version information via the "Server" HTTP response header. Access to such information may facilitate attackers identifying other vulnerabilities your web/application server is subject to.",
-    "hint": null,
     "location": "http://example.com",
     "mitigation": "Ensure that your web server, application server, load balancer, etc. is configured to suppress the "Server" header or provide generic details.",
     "name": "Server Leaks Version Information via "Server" HTTP Response Header Field",
@@ -1337,6 +1337,7 @@ exports[`Parsing the example.com results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "example.com",
       "port": "80",
       "zap_confidence": "2",
@@ -1373,7 +1374,6 @@ exports[`Parsing the example.com results. 1`] = `
     },
     "category": "Retrieved from Cache",
     "description": "The content was retrieved from a shared cache. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where caching servers such as "proxy" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance. ",
-    "hint": null,
     "location": "http://example.com",
     "mitigation": "Validate that the response does not contain sensitive, personal or user-specific information.  If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:Cache-Control: no-cache, no-store, must-revalidate, privatePragma: no-cacheExpires: 0This configuration directs both HTTP 1.0 and HTTP 1.1 compliant caching servers to not store the response, and to not retrieve the response (without validation) from the cache, in response to a similar request.",
     "name": "Retrieved from Cache",
@@ -1396,6 +1396,7 @@ exports[`Parsing the example.com results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "example.com",
       "port": "80",
       "zap_confidence": "2",
@@ -1428,7 +1429,6 @@ exports[`Parsing the example.com results. 1`] = `
     },
     "category": "Content Security Policy (CSP) Header Not Set",
     "description": "Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page — covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.",
-    "hint": null,
     "location": "http://example.com",
     "mitigation": "Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header, to achieve optimal browser support: "Content-Security-Policy" for Chrome 25+, Firefox 23+ and Safari 7+, "X-Content-Security-Policy" for Firefox 4.0+ and Internet Explorer 10+, and "X-WebKit-CSP" for Chrome 14+ and Safari 6+.",
     "name": "Content Security Policy (CSP) Header Not Set",
@@ -1475,6 +1475,7 @@ exports[`Parsing the example.com results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "example.com",
       "port": "80",
       "zap_confidence": "2",
@@ -1501,7 +1502,6 @@ exports[`Parsing the example.com results. 1`] = `
     },
     "category": "X-Content-Type-Options Header Missing",
     "description": "The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.",
-    "hint": null,
     "location": "http://example.com",
     "mitigation": "Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.",
     "name": "X-Content-Type-Options Header Missing",
@@ -1528,6 +1528,7 @@ exports[`Parsing the example.com results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "example.com",
       "port": "80",
       "zap_confidence": "2",
@@ -1554,7 +1555,6 @@ exports[`Parsing the example.com results. 1`] = `
     },
     "category": "X-Frame-Options Header Not Set",
     "description": "X-Frame-Options header is not included in the HTTP response to protect against 'ClickJacking' attacks.",
-    "hint": null,
     "location": "http://example.com",
     "mitigation": "Most modern Web browsers support the X-Frame-Options HTTP header. Ensure it's set on all web pages returned by your site (if you expect the page to be framed only by pages on your server (e.g. it's part of a FRAMESET) then you'll want to use SAMEORIGIN, otherwise if you never expect the page to be framed, you should use DENY. ALLOW-FROM allows specific websites to frame the web page in supported web browsers).",
     "name": "X-Frame-Options Header Not Set",
@@ -1582,6 +1582,7 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
 [
   {
     "attributes": {
+      "hint": null,
       "hostname": "docs.securecodebox.io",
       "port": "443",
       "zap_confidence": "1",
@@ -1688,7 +1689,6 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
     },
     "category": "Timestamp Disclosure - Unix",
     "description": "A timestamp was disclosed by the application/web server - Unix",
-    "hint": null,
     "location": "https://docs.securecodebox.io",
     "mitigation": "Manually confirm that the timestamp data is not sensitive, and that the data cannot be aggregated to disclose exploitable patterns.",
     "name": "Timestamp Disclosure - Unix",
@@ -1711,6 +1711,7 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "docs.securecodebox.io",
       "port": "443",
       "zap_confidence": "2",
@@ -1827,7 +1828,6 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
     },
     "category": "X-Content-Type-Options Header Missing",
     "description": "The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.",
-    "hint": null,
     "location": "https://docs.securecodebox.io",
     "mitigation": "Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.",
     "name": "X-Content-Type-Options Header Missing",
@@ -1854,6 +1854,7 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "docs.securecodebox.io",
       "port": "443",
       "zap_confidence": "2",
@@ -1950,7 +1951,6 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
     },
     "category": "Content Security Policy (CSP) Header Not Set",
     "description": "Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page — covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.",
-    "hint": null,
     "location": "https://docs.securecodebox.io",
     "mitigation": "Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header, to achieve optimal browser support: "Content-Security-Policy" for Chrome 25+, Firefox 23+ and Safari 7+, "X-Content-Security-Policy" for Firefox 4.0+ and Internet Explorer 10+, and "X-WebKit-CSP" for Chrome 14+ and Safari 6+.",
     "name": "Content Security Policy (CSP) Header Not Set",
@@ -1997,6 +1997,7 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "docs.securecodebox.io",
       "port": "443",
       "zap_confidence": "2",
@@ -2113,7 +2114,6 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
     },
     "category": "Retrieved from Cache",
     "description": "The content was retrieved from a shared cache. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where caching servers such as "proxy" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance. ",
-    "hint": null,
     "location": "https://docs.securecodebox.io",
     "mitigation": "Validate that the response does not contain sensitive, personal or user-specific information.  If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:Cache-Control: no-cache, no-store, must-revalidate, privatePragma: no-cacheExpires: 0This configuration directs both HTTP 1.0 and HTTP 1.1 compliant caching servers to not store the response, and to not retrieve the response (without validation) from the cache, in response to a similar request.",
     "name": "Retrieved from Cache",
@@ -2136,6 +2136,7 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "docs.securecodebox.io",
       "port": "443",
       "zap_confidence": "2",
@@ -2272,7 +2273,6 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
     },
     "category": "Incomplete or No Cache-control and Pragma HTTP Header Set",
     "description": "The cache-control and pragma HTTP header have not been set properly or are missing allowing the browser and proxies to cache content.",
-    "hint": null,
     "location": "https://docs.securecodebox.io",
     "mitigation": "Whenever possible ensure the cache-control HTTP header is set with no-cache, no-store, must-revalidate; and that the pragma HTTP header is set with no-cache.",
     "name": "Incomplete or No Cache-control and Pragma HTTP Header Set",
@@ -2295,6 +2295,7 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "docs.securecodebox.io",
       "port": "443",
       "zap_confidence": "2",
@@ -2406,7 +2407,6 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
     },
     "category": "Private IP Disclosure",
     "description": "A private IP (such as 10.x.x.x, 172.x.x.x, 192.168.x.x) or an Amazon EC2 private hostname (for example, ip-10-0-56-78) has been found in the HTTP response body. This information might be helpful for further attacks targeting internal systems.",
-    "hint": null,
     "location": "https://docs.securecodebox.io",
     "mitigation": "Remove the private IP address from the HTTP response body.  For comments, use JSP/ASP/PHP comment instead of HTML/JavaScript comment which can be seen by client browsers.",
     "name": "Private IP Disclosure",
@@ -2429,6 +2429,7 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "docs.securecodebox.io",
       "port": "443",
       "zap_confidence": "2",
@@ -2545,7 +2546,6 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
     },
     "category": "Modern Web Application",
     "description": "The application appears to be a modern web application. If you need to explore it automatically then the Ajax Spider may well be more effective than the standard one.",
-    "hint": null,
     "location": "https://docs.securecodebox.io",
     "mitigation": "This is an informational alert and so no changes are required.",
     "name": "Modern Web Application",
@@ -2560,6 +2560,7 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "docs.securecodebox.io",
       "port": "443",
       "zap_confidence": "2",
@@ -2656,7 +2657,6 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
     },
     "category": "Big Redirect Detected (Potential Sensitive Information Leak)",
     "description": "The server has responded with a redirect that seems to provide a large response. This may indicate that although the server sent a redirect it also responded with body content (which may include sensitive details, PII, etc.).",
-    "hint": null,
     "location": "https://docs.securecodebox.io",
     "mitigation": "Ensure that no sensitive information is leaked via redirect responses. Redirect responses should have almost no content.",
     "name": "Big Redirect Detected (Potential Sensitive Information Leak)",
@@ -2679,6 +2679,7 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "docs.securecodebox.io",
       "port": "443",
       "zap_confidence": "1",
@@ -2775,7 +2776,6 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
     },
     "category": "Information Disclosure - Suspicious Comments",
     "description": "The response appears to contain suspicious comments which may help an attacker. Note: Matches made within script blocks or files are against the entire content not only comments.",
-    "hint": null,
     "location": "https://docs.securecodebox.io",
     "mitigation": "Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.",
     "name": "Information Disclosure - Suspicious Comments",
@@ -2798,6 +2798,7 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "docs.securecodebox.io",
       "port": "443",
       "zap_confidence": "2",
@@ -2909,7 +2910,6 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
     },
     "category": "X-Frame-Options Header Not Set",
     "description": "X-Frame-Options header is not included in the HTTP response to protect against 'ClickJacking' attacks.",
-    "hint": null,
     "location": "https://docs.securecodebox.io",
     "mitigation": "Most modern Web browsers support the X-Frame-Options HTTP header. Ensure it's set on all web pages returned by your site (if you expect the page to be framed only by pages on your server (e.g. it's part of a FRAMESET) then you'll want to use SAMEORIGIN, otherwise if you never expect the page to be framed, you should use DENY. ALLOW-FROM allows specific websites to frame the web page in supported web browsers).",
     "name": "X-Frame-Options Header Not Set",
@@ -2932,6 +2932,7 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "docs.securecodebox.io",
       "port": "443",
       "zap_confidence": "2",
@@ -2958,7 +2959,6 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
     },
     "category": "Application Error Disclosure",
     "description": "This page contains an error/warning message that may disclose sensitive information like the location of the file that produced the unhandled exception. This information can be used to launch further attacks against the web application. The alert could be a false positive if the error message is found inside a documentation page.",
-    "hint": null,
     "location": "https://docs.securecodebox.io",
     "mitigation": "Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user.",
     "name": "Application Error Disclosure",
@@ -2981,6 +2981,7 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "docs.securecodebox.io",
       "port": "443",
       "zap_confidence": "3",
@@ -3021,7 +3022,6 @@ exports[`Parsing the docs.securecodebox.io results. 1`] = `
     },
     "category": "Strict-Transport-Security Header Not Set",
     "description": "HTTP Strict Transport Security (HSTS) is a web security policy mechanism whereby a web server declares that complying user agents (such as a web browser) are to interact with it using only secure HTTPS connections (i.e. HTTP layered over TLS/SSL). HSTS is an IETF standards track protocol and is specified in RFC 6797.",
-    "hint": null,
     "location": "https://docs.securecodebox.io",
     "mitigation": "Ensure that your web server, application server, load balancer, etc. is configured to enforce Strict-Transport-Security.",
     "name": "Strict-Transport-Security Header Not Set",
@@ -3065,6 +3065,7 @@ exports[`Parsing a nginx result. 1`] = `
 [
   {
     "attributes": {
+      "hint": null,
       "hostname": "nginx.demo-targets.svc",
       "port": "80",
       "zap_confidence": "2",
@@ -3091,7 +3092,6 @@ exports[`Parsing a nginx result. 1`] = `
     },
     "category": "X-Frame-Options Header Not Set",
     "description": "X-Frame-Options header is not included in the HTTP response to protect against 'ClickJacking' attacks.",
-    "hint": null,
     "location": "http://nginx.demo-targets.svc",
     "mitigation": "Most modern Web browsers support the X-Frame-Options HTTP header. Ensure it's set on all web pages returned by your site (if you expect the page to be framed only by pages on your server (e.g. it's part of a FRAMESET) then you'll want to use SAMEORIGIN, otherwise if you never expect the page to be framed, you should use DENY. ALLOW-FROM allows specific websites to frame the web page in supported web browsers).",
     "name": "X-Frame-Options Header Not Set",
@@ -3114,6 +3114,7 @@ exports[`Parsing a nginx result. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "nginx.demo-targets.svc",
       "port": "80",
       "zap_confidence": "3",
@@ -3150,7 +3151,6 @@ exports[`Parsing a nginx result. 1`] = `
     },
     "category": "Server Leaks Version Information via "Server" HTTP Response Header Field",
     "description": "The web/application server is leaking version information via the "Server" HTTP response header. Access to such information may facilitate attackers identifying other vulnerabilities your web/application server is subject to.",
-    "hint": null,
     "location": "http://nginx.demo-targets.svc",
     "mitigation": "Ensure that your web server, application server, load balancer, etc. is configured to suppress the "Server" header or provide generic details.",
     "name": "Server Leaks Version Information via "Server" HTTP Response Header Field",
@@ -3185,6 +3185,7 @@ exports[`Parsing a nginx result. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "nginx.demo-targets.svc",
       "port": "80",
       "zap_confidence": "2",
@@ -3211,7 +3212,6 @@ exports[`Parsing a nginx result. 1`] = `
     },
     "category": "X-Content-Type-Options Header Missing",
     "description": "The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.",
-    "hint": null,
     "location": "http://nginx.demo-targets.svc",
     "mitigation": "Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.",
     "name": "X-Content-Type-Options Header Missing",
@@ -3238,6 +3238,7 @@ exports[`Parsing a nginx result. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "nginx.demo-targets.svc",
       "port": "80",
       "zap_confidence": "2",
@@ -3270,7 +3271,6 @@ exports[`Parsing a nginx result. 1`] = `
     },
     "category": "Content Security Policy (CSP) Header Not Set",
     "description": "Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page — covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.",
-    "hint": null,
     "location": "http://nginx.demo-targets.svc",
     "mitigation": "Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header, to achieve optimal browser support: "Content-Security-Policy" for Chrome 25+, Firefox 23+ and Safari 7+, "X-Content-Security-Policy" for Firefox 4.0+ and Internet Explorer 10+, and "X-WebKit-CSP" for Chrome 14+ and Safari 6+.",
     "name": "Content Security Policy (CSP) Header Not Set",
@@ -3322,6 +3322,7 @@ exports[`Parsing a bodgeit result. 1`] = `
 [
   {
     "attributes": {
+      "hint": null,
       "hostname": "cwiki.apache.org",
       "port": "443",
       "zap_confidence": "3",
@@ -3352,7 +3353,6 @@ exports[`Parsing a bodgeit result. 1`] = `
     },
     "category": "Unexpected Content-Type was returned",
     "description": "A Content-Type of text/html was returned by the server.This is not one of the types expected to be returned by an API.Raised by the 'Alert on Unexpected Content Types' script",
-    "hint": null,
     "location": "https://cwiki.apache.org",
     "mitigation": null,
     "name": "Unexpected Content-Type was returned",
@@ -3362,6 +3362,7 @@ exports[`Parsing a bodgeit result. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "wiki.apache.org",
       "port": "80",
       "zap_confidence": "3",
@@ -3385,7 +3386,6 @@ exports[`Parsing a bodgeit result. 1`] = `
     },
     "category": "Unexpected Content-Type was returned",
     "description": "A Content-Type of text/html was returned by the server.This is not one of the types expected to be returned by an API.Raised by the 'Alert on Unexpected Content Types' script",
-    "hint": null,
     "location": "http://wiki.apache.org",
     "mitigation": null,
     "name": "Unexpected Content-Type was returned",
@@ -3395,6 +3395,7 @@ exports[`Parsing a bodgeit result. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "content-signature-2.cdn.mozilla.net",
       "port": "443",
       "zap_confidence": "3",
@@ -3418,7 +3419,6 @@ exports[`Parsing a bodgeit result. 1`] = `
     },
     "category": "Unexpected Content-Type was returned",
     "description": "A Content-Type of binary/octet-stream was returned by the server.This is not one of the types expected to be returned by an API.Raised by the 'Alert on Unexpected Content Types' script",
-    "hint": null,
     "location": "https://content-signature-2.cdn.mozilla.net",
     "mitigation": null,
     "name": "Unexpected Content-Type was returned",
@@ -3428,6 +3428,7 @@ exports[`Parsing a bodgeit result. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "bodgeit.securecodebox-demo.svc",
       "port": "8080",
       "zap_confidence": "3",
@@ -3472,7 +3473,6 @@ exports[`Parsing a bodgeit result. 1`] = `
     },
     "category": "Content Security Policy (CSP) Header Not Set",
     "description": "Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page — covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.",
-    "hint": null,
     "location": "http://bodgeit.securecodebox-demo.svc:8080",
     "mitigation": "Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header, to achieve optimal browser support: "Content-Security-Policy" for Chrome 25+, Firefox 23+ and Safari 7+, "X-Content-Security-Policy" for Firefox 4.0+ and Internet Explorer 10+, and "X-WebKit-CSP" for Chrome 14+ and Safari 6+.",
     "name": "Content Security Policy (CSP) Header Not Set",
@@ -3519,6 +3519,7 @@ exports[`Parsing a bodgeit result. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "bodgeit.securecodebox-demo.svc",
       "port": "8080",
       "zap_confidence": "2",
@@ -3563,7 +3564,6 @@ exports[`Parsing a bodgeit result. 1`] = `
     },
     "category": "Insecure HTTP Method - PUT",
     "description": "This method was originally intended for file managemant operations. It is now most commonly used in REST services, PUT is most-often utilized for **update** capabilities, PUT-ing to a known resource URI with the request body containing the newly-updated representation of the original resource..",
-    "hint": null,
     "location": "http://bodgeit.securecodebox-demo.svc:8080",
     "mitigation": "TBA",
     "name": "Insecure HTTP Method - PUT",
@@ -3590,6 +3590,7 @@ exports[`Parsing a bodgeit result. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "bodgeit.securecodebox-demo.svc",
       "port": "8080",
       "zap_confidence": "2",
@@ -3613,7 +3614,6 @@ exports[`Parsing a bodgeit result. 1`] = `
     },
     "category": "Missing Anti-clickjacking Header",
     "description": "The response does not include either Content-Security-Policy with 'frame-ancestors' directive or X-Frame-Options to protect against 'ClickJacking' attacks.",
-    "hint": null,
     "location": "http://bodgeit.securecodebox-demo.svc:8080",
     "mitigation": "Modern Web browsers support the Content-Security-Policy and X-Frame-Options HTTP headers. Ensure one of them is set on all web pages returned by your site/app.If you expect the page to be framed only by pages on your server (e.g. it's part of a FRAMESET) then you'll want to use SAMEORIGIN, otherwise if you never expect the page to be framed, you should use DENY. Alternatively consider implementing Content Security Policy's "frame-ancestors" directive.",
     "name": "Missing Anti-clickjacking Header",
@@ -3636,6 +3636,7 @@ exports[`Parsing a bodgeit result. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "bodgeit.securecodebox-demo.svc",
       "port": "8080",
       "zap_confidence": "3",
@@ -3687,7 +3688,6 @@ exports[`Parsing a bodgeit result. 1`] = `
     },
     "category": "A Server Error response code was returned by the server",
     "description": "A response code of 501 was returned by the server.This may indicate that the application is failing to handle unexpected input correctly.Raised by the 'Alert on HTTP Response Code Error' script",
-    "hint": null,
     "location": "http://bodgeit.securecodebox-demo.svc:8080",
     "mitigation": null,
     "name": "A Server Error response code was returned by the server",
@@ -3706,6 +3706,7 @@ exports[`Parsing a bodgeit result. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "bodgeit.securecodebox-demo.svc",
       "port": "8080",
       "zap_confidence": "3",
@@ -3750,7 +3751,6 @@ exports[`Parsing a bodgeit result. 1`] = `
     },
     "category": "Server Leaks Version Information via "Server" HTTP Response Header Field",
     "description": "The web/application server is leaking version information via the "Server" HTTP response header. Access to such information may facilitate attackers identifying other vulnerabilities your web/application server is subject to.",
-    "hint": null,
     "location": "http://bodgeit.securecodebox-demo.svc:8080",
     "mitigation": "Ensure that your web server, application server, load balancer, etc. is configured to suppress the "Server" header or provide generic details.",
     "name": "Server Leaks Version Information via "Server" HTTP Response Header Field",
@@ -3785,6 +3785,7 @@ exports[`Parsing a bodgeit result. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "bodgeit.securecodebox-demo.svc",
       "port": "8080",
       "zap_confidence": "3",
@@ -4536,7 +4537,6 @@ exports[`Parsing a bodgeit result. 1`] = `
     },
     "category": "Unexpected Content-Type was returned",
     "description": "A Content-Type of text/html was returned by the server.This is not one of the types expected to be returned by an API.Raised by the 'Alert on Unexpected Content Types' script",
-    "hint": null,
     "location": "http://bodgeit.securecodebox-demo.svc:8080",
     "mitigation": null,
     "name": "Unexpected Content-Type was returned",
@@ -4546,6 +4546,7 @@ exports[`Parsing a bodgeit result. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "bodgeit.securecodebox-demo.svc",
       "port": "8080",
       "zap_confidence": "2",
@@ -4569,7 +4570,6 @@ exports[`Parsing a bodgeit result. 1`] = `
     },
     "category": "X-Content-Type-Options Header Missing",
     "description": "The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.",
-    "hint": null,
     "location": "http://bodgeit.securecodebox-demo.svc:8080",
     "mitigation": "Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.",
     "name": "X-Content-Type-Options Header Missing",
@@ -4596,6 +4596,7 @@ exports[`Parsing a bodgeit result. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "bodgeit.securecodebox-demo.svc",
       "port": "8080",
       "zap_confidence": "3",
@@ -5179,7 +5180,6 @@ exports[`Parsing a bodgeit result. 1`] = `
     },
     "category": "A Client Error response code was returned by the server",
     "description": "A response code of 404 was returned by the server.This may indicate that the application is failing to handle unexpected input correctly.Raised by the 'Alert on HTTP Response Code Error' script",
-    "hint": null,
     "location": "http://bodgeit.securecodebox-demo.svc:8080",
     "mitigation": null,
     "name": "A Client Error response code was returned by the server",
@@ -5198,6 +5198,7 @@ exports[`Parsing a bodgeit result. 1`] = `
   },
   {
     "attributes": {
+      "hint": null,
       "hostname": "bodgeit.securecodebox-demo.svc",
       "port": "8080",
       "zap_confidence": "0",
@@ -5213,7 +5214,6 @@ exports[`Parsing a bodgeit result. 1`] = `
     },
     "category": "HTTP Only Site",
     "description": "The site is only served under HTTP and not HTTPS.",
-    "hint": null,
     "location": "http://bodgeit.securecodebox-demo.svc:8080",
     "mitigation": "Configure your web or application server to use SSL (https).",
     "name": "HTTP Only Site",
