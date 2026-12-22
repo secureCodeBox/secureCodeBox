@@ -33,8 +33,8 @@
     "prism-react-renderer": "^2.4.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "rimraf": "^6.1.4",
-    "sass": "1.108"
+    "rimraf": "^6.1.5",
+    "sass": "1.109"
   },
   "browserslist": {
     "production": [
@@ -52,8 +52,8 @@
     "@docusaurus/module-type-aliases": "^3.6.0",
     "@docusaurus/tsconfig": "^3.10.2",
     "@docusaurus/types": "^3.6.0",
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-helmet": "^6.1.11",
     "@types/react-router-dom": "^5.1.8",
     "sass-loader": "^17.1.1",
