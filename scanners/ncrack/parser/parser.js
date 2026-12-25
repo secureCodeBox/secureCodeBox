@@ -26,7 +26,8 @@ export async function parse(
 }
 
 function transformToFindings(ncrackrun, publicKey) {
-  const findings = ncrackrun.service.flatMap(
+  const { service = [] } = ncrackrun;
+  const findings = service.flatMap(
     ({ address, port, credentials = [] }) => {
       const { addr: ipAddress } = address[0]["$"];
       const { protocol, portid, name: portName } = port[0]["$"];
