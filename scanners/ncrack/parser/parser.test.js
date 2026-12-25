@@ -20,6 +20,19 @@ it("should return no findings when ncrack has not found credentials", async () =
   expect(findings.length).toBe(0);
 });
 
+it("should return no findings when ncrack produced no service entries", async () => {
+  // eslint-disable-next-line security/detect-non-literal-fs-filename
+  const ncrackXML = readFileSync(
+    __dirname + "/__testFiles__/ncrack_no_services.xml",
+    {
+      encoding: "utf8",
+    },
+  );
+  const findings = await parse(ncrackXML);
+  expect(validateParser(findings)).toBeUndefined();
+  expect(findings.length).toBe(0);
+});
+
 it("should return findings when ncrack found credentials", async () => {
   // eslint-disable-next-line security/detect-non-literal-fs-filename
   const ncrackXML = readFileSync(
