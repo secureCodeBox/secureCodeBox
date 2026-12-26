@@ -3,7 +3,7 @@ title: "SSH-audit"
 category: "scanner"
 type: "SSH"
 state: "released"
-appVersion: "v3.9.0"
+appVersion: "v4.0.0"
 usecase: "SSH Configuration and Policy Scanner"
 ---
 
