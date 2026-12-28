@@ -3,40 +3,38 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /**
- * convert pugings
+ * Convert plugin vulnerabilities into secureCodeBox findings
  */
-function transformPlugins(plugins) {
-  const pluginVulnerabilities = Object.values(report.plugins).flatMap(
-    (plugin) =>
-      plugin.vulnerabilities.map((vulnerability) => {
-        // Create a flattened array of references with their types
-        const references = Object.entries(vulnerability.references).flatMap(
-          ([key, elements]) =>
-            elements.map((element) => ({
-              type: key.toUpperCase(),
-              value: element,
-            })),
-        );
-        // Return the plugin vulnerabilities object for the current plugin and vulnerability
-        return {
-          name: `WordPress finding: vulnerability in '${plugin["slug"]}'`,
-          description: vulnerability["title"],
-          category: "WordPress Plugin",
-          location: plugin["location"],
-          osi_layer: "APPLICATION",
-          severity: "HIGH",
-          references: references.length > 0 ? references : null,
-          attributes: {
-            hostname: targetUrl,
-            confidence: plugin["confidence"],
-            wp_interesting_entries: plugin["interesting_entries"],
-            wp_found_by: plugin["found_by"],
-            wp_confirmed_by: plugin["confirmed_by"],
-          },
-        };
-      }),
+function transformPlugins(plugins, targetUrl) {
+  return Object.values(plugins).flatMap((plugin) =>
+    (plugin.vulnerabilities ?? []).map((vulnerability) => {
+      // Create a flattened array of references with their types
+      const references = Object.entries(vulnerability.references).flatMap(
+        ([key, elements]) =>
+          elements.map((element) => ({
+            type: key.toUpperCase(),
+            value: element,
+          })),
+      );
+      // Return the plugin vulnerabilities object for the current plugin and vulnerability
+      return {
+        name: `WordPress finding: vulnerability in '${plugin["slug"]}'`,
+        description: vulnerability["title"],
+        category: "WordPress Plugin",
+        location: plugin["location"],
+        osi_layer: "APPLICATION",
+        severity: "HIGH",
+        references: references.length > 0 ? references : null,
+        attributes: {
+          hostname: targetUrl,
+          confidence: plugin["confidence"],
+          wp_interesting_entries: plugin["interesting_entries"],
+          wp_found_by: plugin["found_by"],
+          wp_confirmed_by: plugin["confirmed_by"],
+        },
+      };
+    }),
   );
-  return pluginVulnerabilities;
 }
 
 /**
@@ -118,11 +116,10 @@ export async function parse(scanResults) {
     },
   );
 
-  let pluginVulnerabilities = [];
   // Add plugin vulnerabilities as HIGH
-  if (report.plugin) {
-    const pluginVulnerabilities = transformPlugins(report.plugin);
-  }
+  const pluginVulnerabilities = report.plugins
+    ? transformPlugins(report.plugins, targetUrl)
+    : [];
 
   // Combine all findings and return
   return [summaryFinding, ...interestingFindings, ...pluginVulnerabilities];

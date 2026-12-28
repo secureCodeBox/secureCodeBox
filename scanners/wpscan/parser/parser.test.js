@@ -147,6 +147,41 @@ test("WPScan parser parses a successfully scan result with at least one informat
         ],
         "severity": "INFORMATIONAL",
       },
+      {
+        "attributes": {
+          "confidence": 80,
+          "hostname": "https://www.example.com/",
+          "wp_confirmed_by": {},
+          "wp_found_by": "Known Locations (Aggressive Detection)",
+          "wp_interesting_entries": [
+            "https://www.example.com/wp-content/plugins/akismet/, status: 403",
+          ],
+        },
+        "category": "WordPress Plugin",
+        "description": "Akismet 2.5.0-3.1.4 - Unauthenticated Stored Cross-Site Scripting (XSS)",
+        "location": "https://www.example.com/wp-content/plugins/akismet/",
+        "name": "WordPress finding: vulnerability in 'akismet'",
+        "osi_layer": "APPLICATION",
+        "references": [
+          {
+            "type": "CVE",
+            "value": "2015-9357",
+          },
+          {
+            "type": "URL",
+            "value": "http://blog.akismet.com/2015/10/13/akismet-3-1-5-wordpress/",
+          },
+          {
+            "type": "URL",
+            "value": "https://blog.sucuri.net/2015/10/security-advisory-stored-xss-in-akismet-wordpress-plugin.html",
+          },
+          {
+            "type": "WPVULNDB",
+            "value": "8215",
+          },
+        ],
+        "severity": "HIGH",
+      },
     ]
   `);
 });
@@ -450,4 +485,50 @@ test("should properly parse a scan result without plugins detection", async () =
       },
     ]
   `);
+});
+test("WPScan parser maps plugin vulnerabilities to HIGH findings", async () => {
+  const scanResults = await readFile(
+    __dirname + "/__testFiles__/example-latest.json",
+    {
+      encoding: "utf8",
+    },
+  );
+
+  const findings = await parse(scanResults);
+  expect(validateParser(findings)).toBeUndefined();
+
+  const pluginFindings = findings.filter(
+    (finding) => finding.category === "WordPress Plugin",
+  );
+  expect(pluginFindings).toHaveLength(1);
+  expect(pluginFindings[0]).toMatchObject({
+    name: "WordPress finding: vulnerability in 'akismet'",
+    description:
+      "Akismet 2.5.0-3.1.4 - Unauthenticated Stored Cross-Site Scripting (XSS)",
+    severity: "HIGH",
+    location: "https://www.example.com/wp-content/plugins/akismet/",
+    attributes: {
+      hostname: "https://www.example.com/",
+    },
+  });
+  expect(pluginFindings[0].references).toContainEqual({
+    type: "CVE",
+    value: "2015-9357",
+  });
+});
+
+test("WPScan parser handles a detected plugin without vulnerability data", async () => {
+  const report = JSON.parse(
+    await readFile(__dirname + "/__testFiles__/example-latest.json", {
+      encoding: "utf8",
+    }),
+  );
+  // wpscan omits the vulnerabilities array when it runs without vulnerability data
+  delete report.plugins.akismet.vulnerabilities;
+
+  const findings = await parse(JSON.stringify(report));
+  expect(validateParser(findings)).toBeUndefined();
+  expect(
+    findings.filter((finding) => finding.category === "WordPress Plugin"),
+  ).toHaveLength(0);
 });
