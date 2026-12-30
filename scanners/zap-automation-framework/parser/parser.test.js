@@ -59,6 +59,19 @@ test("Parsing an empty result.", async () => {
   expect(findings).toMatchInlineSnapshot(`[]`);
 });
 
+test("Parsing a report with no sites.", async () => {
+  const fileContent = await readFile(
+    import.meta.dirname + "/__testFiles__/no-sites.xml",
+    {
+      encoding: "utf8",
+    },
+  );
+
+  const findings = await parse(fileContent);
+  expect(validateParser(findings)).toBeUndefined();
+  expect(findings).toMatchInlineSnapshot(`[]`);
+});
+
 test("Parsing a nginx result.", async () => {
   const fileContent = await readFile(
     import.meta.dirname + "/__testFiles__/nginx.xml",

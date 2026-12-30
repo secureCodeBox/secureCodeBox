@@ -117,7 +117,9 @@ export async function parse(fileContent) {
 
   const findings = [];
 
-  for (const site of OWASPZAPReport.site) {
+  // A report without any site entries is generated when ZAP could not reach
+  // the target at all, e.g. when the hostname does not resolve.
+  for (const site of OWASPZAPReport.site ?? []) {
     // Extract site information from the xml attributes
     const { name: location, host, port } = site.$;
     for (const { alertitem: alerts = [] } of site.alerts) {
